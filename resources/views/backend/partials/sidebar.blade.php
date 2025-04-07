@@ -129,7 +129,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['cms.home', 'cms.whyChooseUs', 'cms.ourMealPlanner',  'cms.testimonial', 'cms.home.why-choose-us.create','cms.home.why-choose-us.edit']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['cms.home', 'cms.whyChooseUs', 'cms.ourMealPlanner',  'cms.testimonial', 'cms.home.why-choose-us.create','cms.home.why-choose-us.edit','cms.home.testimonial.create','cms.home.testimonial.edit']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-layer-group fs-2"></i>
@@ -167,7 +167,7 @@
                         </div>
                         <div class="menu-item">
                             <a href="{{ route('cms.testimonial') }}"
-                                class="menu-link {{ request()->routeIs('cms.testimonial') ? 'active' : '' }}">
+                                class="menu-link {{ request()->routeIs(['cms.testimonial','cms.home.testimonial.create','cms.home.testimonial.edit']) ? 'active' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>

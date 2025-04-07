@@ -96,7 +96,7 @@
                                     <div class="col-12 mt-4">
                                         <div class="input-style-1">
                                             <label for="image">Banner Image</label>
-                                            <input type="file" class="dropify" name="image" data-default-file="{{ asset($banner->image) }}" />
+                                            <input type="file" class="dropify" name="image" data-default-file="{{ isset($banner->image) ? asset($banner->image) : '' }}" />
                                             @error('image')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
