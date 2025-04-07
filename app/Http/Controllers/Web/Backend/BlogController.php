@@ -37,6 +37,9 @@ class BlogController extends Controller
                     }
                     return '<img src="' . $image . '" width="50px" height="50px">'; 
                 })
+                ->addColumn('category_name', function ($data) {
+                    return $data->category->name;
+                })
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
                     $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
@@ -57,7 +60,7 @@ class BlogController extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['author_image', 'image', 'status', 'action'])
+                ->rawColumns(['author_image', 'image', 'status', 'action','category_name'])
                 ->make();
         }
         

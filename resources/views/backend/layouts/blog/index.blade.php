@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Dynamic Page')
+@section('title', 'Blog')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,8 +21,8 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Setting </li>
-                    <li class="breadcrumb-item text-muted"> Dynamic Page </li>
+                    <li class="breadcrumb-item text-muted"> Blogs </li>
+                    <li class="breadcrumb-item text-muted"> Blog List </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -39,15 +39,16 @@
                     <div class="card-style mb-30">
                         <div class="mb-3 d-flex justify-content-end">
                             <a href="{{ route('dynamic_page.create') }}" class="btn btn-primary">Add New
-                                Page</a>
+                                Blog</a>
                         </div>
                         <div class="table-wrapper table-responsive">
                             <table id="data-table" class="table">
                                 <thead>
                                     <tr>
                                         <th>#</th>
+                                        <th>Author Name</th>
+                                        <th>Author Photo</th>
                                         <th>Title</th>
-                                        <th>Content</th>
                                         <th>Image</th>
                                         <th>Status</th>
                                         <th>Actions</th>
@@ -111,14 +112,26 @@
                             searchable: false
                         },
                         {
+                            data: 'author_name',
+                            name: 'author_name',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'author_image',
+                            name: 'author_image',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'title',
                             name: 'title',
                             orderable: true,
                             searchable: true
                         },
                         {
-                            data: 'page_content',
-                            name: 'page_content',
+                            data: 'category_name',
+                            name: 'category_name',
                             orderable: true,
                             searchable: true
                         },
