@@ -6,6 +6,7 @@ use App\Http\Controllers\Web\Backend\CMS\HomePageController;
 use App\Http\Controllers\Web\Backend\CMS\HomeTestimonialController;
 use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseUsController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\CategoryController;
+use App\Http\Controllers\Web\Backend\RecipeLibrary\RecipeLibraryController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomePageController::class)->group(function () {
@@ -42,8 +43,10 @@ Route::middleware(['web', 'auth', 'admin'])->controller(HomeTestimonialControlle
     Route::delete('/cms/home-testimonial/destroy/{id}','destroy')->name('cms.home.testimonial.destroy');
     Route::get('/cms/home-testimonial/status/{id}','status')->name('cms.home.testimonial.status'); 
 });
+// cms end
 
 
+// recipe library start
 Route::middleware(['web', 'auth', 'admin'])->controller(CategoryController::class)->group(function () {
     Route::get('/recipe/library/category','index')->name('recipe.library.category.index');
     Route::get('/recipe/library/category/create','create')->name('recipe.library.category.create');
@@ -52,4 +55,14 @@ Route::middleware(['web', 'auth', 'admin'])->controller(CategoryController::clas
     Route::put('/recipe/library/category/update/{id}','update')->name('recipe.library.category.update');
     Route::delete('/recipe/library/category/destroy/{id}','destroy')->name('recipe.library.category.destroy');  
     Route::get('/recipe/library/category/status/{id}','status')->name('recipe.library.category.status');
+});
+
+Route::middleware(['web', 'auth', 'admin'])->controller(RecipeLibraryController::class)->group(function () {
+    Route::get('/recipe/library','index')->name('recipe.library.index');
+    Route::get('/recipe/library/create','create')->name('recipe.library.create');
+    Route::post('/recipe/library/store','store')->name('recipe.library.store');
+    Route::get('/recipe/library/edit/{id}','edit')->name('recipe.library.edit');
+    Route::put('/recipe/library/update/{id}','update')->name('recipe.library.update');
+    Route::delete('/recipe/library/destroy/{id}','destroy')->name('recipe.library.destroy');
+    Route::get('/recipe/library/status/{id}','status')->name('recipe.library.status'); 
 });

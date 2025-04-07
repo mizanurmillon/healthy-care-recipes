@@ -129,7 +129,7 @@ class HomeWhyChooseUsController extends Controller
                     deleteImage($icon->image);
                 }
 
-                $validatedData['image'] = uploadImage($request->file('image'), 'cms/home/hire_steps', time() . '_' . $request->file('image')->getClientOriginalName());
+                $validatedData['image'] = uploadImage($request->file('image'), 'cms/home/why-choose-us', time() . '_' . $request->file('image')->getClientOriginalName());
             }
 
             $icon->update($validatedData);

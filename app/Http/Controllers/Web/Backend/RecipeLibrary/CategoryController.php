@@ -39,7 +39,7 @@ class CategoryController extends Controller
                         </a>
                     </div>';
                 })                
-                ->rawColumns(['name', 'status', 'action'])
+                ->rawColumns(['category_name', 'status', 'action'])
                 ->make(true);
         }
     
@@ -58,7 +58,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'name' => 'required|string|max:100',
+            'category_name' => 'required|string|max:100',
         ]);
 
         try {
@@ -90,7 +90,7 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $validatedData = $request->validate([
-            'name' => 'nullable|string|max:100',
+            'category_name' => 'nullable|string|max:100',
         ]);
 
         try {

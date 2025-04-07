@@ -42,11 +42,11 @@
                             <form method="post" action="{{ route('recipe.library.category.store') }}">
                                 @csrf
                                 <div class="mt-3">
-                                    <label class="form-label" for="name">Category Name</label>
-                                    <input type="text" id="name" name="name"
-                                        value="{{ old('name') ?? ($choose->name ?? '') }}" class="form-control"
+                                    <label class="form-label" for="category_name">Category Name</label>
+                                    <input type="text" id="category_name" name="category_name"
+                                        class="form-control"
                                         placeholder="enter category name">
-                                    @error('name')
+                                    @error('category_name')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
                                 </div>

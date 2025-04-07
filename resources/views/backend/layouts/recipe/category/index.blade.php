@@ -80,7 +80,7 @@
                 ajax: '{{ route('recipe.library.category.index') }}',
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex' },
-                    { data: 'name', name: 'name' },
+                    { data: 'category_name', name: 'category_name' },
                     { data: 'status', name: 'status', orderable: false, searchable: false },
                     { data: 'action', name: 'action', orderable: false, searchable: false },
                 ],

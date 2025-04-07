@@ -43,11 +43,11 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="mt-3">
-                                    <label class="form-label" for="name">Category Name</label>
-                                    <input type="text" id="name" name="name"
-                                        value="{{ old('name') ?? ($category->name ?? '') }}" class="form-control"
-                                        placeholder="name">
-                                    @error('name')
+                                    <label class="form-label" for="category_name">Category Name</label>
+                                    <input type="text" id="category_name" name="category_name"
+                                        value="{{ old('category_name') ?? ($category->category_name ?? '') }}" class="form-control"
+                                        placeholder="category_name">
+                                    @error('category_name')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
                                 </div>
