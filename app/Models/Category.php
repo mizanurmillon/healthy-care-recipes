@@ -8,4 +8,10 @@ class Category extends Model
 {
     protected $table = 'categories';
     protected $fillable = ['category_name', 'status'];
+
+    protected $hidden = [
+        'status',
+        'created_at',
+        'updated_at',
+    ];
 }

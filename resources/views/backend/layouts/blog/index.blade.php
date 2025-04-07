@@ -38,7 +38,7 @@
                 <div class="p-5 card">
                     <div class="card-style mb-30">
                         <div class="mb-3 d-flex justify-content-end">
-                            <a href="{{ route('dynamic_page.create') }}" class="btn btn-primary">Add New
+                            <a href="{{ route('admin.blogs.create') }}" class="btn btn-primary">Add New
                                 Blog</a>
                         </div>
                         <div class="table-wrapper table-responsive">
@@ -49,6 +49,7 @@
                                         <th>Author Name</th>
                                         <th>Author Photo</th>
                                         <th>Title</th>
+                                        <th>Category Name</th>
                                         <th>Image</th>
                                         <th>Status</th>
                                         <th>Actions</th>
@@ -182,9 +183,9 @@
         }
         // Status Change
         function statusChange(id) {
-            let url = '{{ route('dynamic_page.status', ':id') }}';
+            let url = "{{ route('admin.blogs.status', ':id') }}";
             $.ajax({
-                type: "GET",
+                type: "POST",
                 url: url.replace(':id', id),
                 success: function(resp) {
                     console.log(resp);
@@ -224,7 +225,7 @@
         }
         // Delete Button
         function deleteItem(id) {
-            let url = '{{ route('dynamic_page.destroy', ':id') }}';
+            let url = "{{ route('admin.blogs.destroy', ':id') }}";
             let csrfToken = '{{ csrf_token() }}';
             $.ajax({
                 type: "DELETE",

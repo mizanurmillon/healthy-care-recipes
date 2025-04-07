@@ -14,8 +14,9 @@ class Blog extends Model
     ];
 
     protected $hidden = [
-        // 'created_at',
+        'created_at',
         'updated_at',
+        'status',
     ];
 
     public function category()
