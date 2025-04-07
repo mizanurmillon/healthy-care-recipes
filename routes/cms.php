@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\Backend\CMS\HomeOurMealPlannerController;
 use App\Http\Controllers\Web\Backend\CMS\HomePageController;
 use App\Http\Controllers\Web\Backend\CMS\HomeTestimonialController;
 use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseUsController;
+use App\Http\Controllers\Web\Backend\RecipeLibrary\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomePageController::class)->group(function () {
@@ -40,4 +41,15 @@ Route::middleware(['web', 'auth', 'admin'])->controller(HomeTestimonialControlle
     Route::put('/cms/home-testimonial/update/{id}','update')->name('cms.home.testimonial.update');
     Route::delete('/cms/home-testimonial/destroy/{id}','destroy')->name('cms.home.testimonial.destroy');
     Route::get('/cms/home-testimonial/status/{id}','status')->name('cms.home.testimonial.status'); 
+});
+
+
+Route::middleware(['web', 'auth', 'admin'])->controller(CategoryController::class)->group(function () {
+    Route::get('/recipe/library/category','index')->name('recipe.library.category.index');
+    Route::get('/recipe/library/category/create','create')->name('recipe.library.category.create');
+    Route::post('/recipe/library/category/store','store')->name('recipe.library.category.store');
+    Route::get('/recipe/library/category/edit/{id}','edit')->name('recipe.library.category.edit');
+    Route::put('/recipe/library/category/update/{id}','update')->name('recipe.library.category.update');
+    Route::delete('/recipe/library/category/destroy/{id}','destroy')->name('recipe.library.category.destroy');  
+    Route::get('/recipe/library/category/status/{id}','status')->name('recipe.library.category.status');
 });
