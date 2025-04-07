@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -18,5 +16,8 @@ class DatabaseSeeder extends Seeder
         $this->call(SystemSettingSeeder::class);
         $this->call(DynamicPageSeeder::class);
         $this->call(FaqSeeder::class);
+        $this->call(HomeCMSSeeder::class);
+        $this->call(RecipeLibrarySeeder::class);
+        $this->call(RecipeCategorySeeder::class);
     }
 }
