@@ -62,7 +62,7 @@ class HomeCMSSeeder extends Seeder
                                     <p>Simply select your desired meals for the week, and our tool automatically organizes them into a structured meal plan. Plus,with the built-in grocery list feature, you can generate a shopping list in seconds—no more forgetting key ingredients!</p>
                                     <p>Adjust portion sizes, swap recipes, and track your nutritional intake to ensure balanced meals for the whole family. With our Meal Planner, cooking becomes stress-free, organized, and fun!</p>',
                 'btn_text'      => 'Explore more',
-                'image'         => 'backend/images/cms/frame_four.png'
+                'image'         => 'backend/images/cms/meal_planner.png'
             ]
         ]);
 
