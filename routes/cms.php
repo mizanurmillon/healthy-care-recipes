@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomePageController::class)->group(function () {
     Route::get('/cms/home','index')->name('cms.home');
-    // Route::get('/cms/our-meal-planner','ourMealPlanner')->name('cms.ourMealPlanner');
-    // Route::get('/cms/testimonial','testimonial')->name('cms.testimonial');
 });
 
 
@@ -30,16 +28,16 @@ Route::middleware(['web', 'auth', 'admin'])->controller(HomeWhyChooseUsControlle
 });
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomeOurMealPlannerController::class)->group(function () {
-   Route::get('/cms/our-meal-planner','ourMealPlanner')->name('cms.ourMealPlanner'); 
-   Route::put('/cms/home-our-meal-planner/update','update')->name('cms.home.our-meal-planner.update');
+    Route::get('/cms/our-meal-planner','ourMealPlanner')->name('cms.ourMealPlanner'); 
+    Route::put('/cms/home-our-meal-planner/update','update')->name('cms.home.our-meal-planner.update');
 });
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomeTestimonialController::class)->group(function () {
     Route::get('/cms/testimonial','testimonial')->name('cms.testimonial');
-   Route::get('/cms/home-testimonial/create','create')->name('cms.home.testimonial.create');
-   Route::post('/cms/home-testimonial/store','store')->name('cms.home.testimonial.store');
-   Route::get('/cms/home-testimonial/edit/{id}','edit')->name('cms.home.testimonial.edit');
-   Route::put('/cms/home-testimonial/update/{id}','update')->name('cms.home.testimonial.update');
-   Route::delete('/cms/home-testimonial/destroy/{id}','destroy')->name('cms.home.testimonial.destroy');
-   Route::get('/cms/home-testimonial/status/{id}','status')->name('cms.home.testimonial.status'); 
+    Route::get('/cms/home-testimonial/create','create')->name('cms.home.testimonial.create');
+    Route::post('/cms/home-testimonial/store','store')->name('cms.home.testimonial.store');
+    Route::get('/cms/home-testimonial/edit/{id}','edit')->name('cms.home.testimonial.edit');
+    Route::put('/cms/home-testimonial/update/{id}','update')->name('cms.home.testimonial.update');
+    Route::delete('/cms/home-testimonial/destroy/{id}','destroy')->name('cms.home.testimonial.destroy');
+    Route::get('/cms/home-testimonial/status/{id}','status')->name('cms.home.testimonial.status'); 
 });

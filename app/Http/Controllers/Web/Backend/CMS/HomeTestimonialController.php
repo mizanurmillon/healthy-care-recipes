@@ -17,29 +17,28 @@ class HomeTestimonialController extends Controller
     {
         try {
             if ($request->ajax()) {
-                $data = CMS::where('page', PageEnum::HOME)->where('section', SectionEnum::TESTIMONIALS)->latest()->get();
-                dd($data);
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->addColumn('Name', function ($data) {
-                        return $data->title;
-                    })
-                    ->addColumn('Designation', function ($data) {
-                        return $data->description;
-                    })
-                    ->addColumn('status', function ($data) {
-                        $backgroundColor = $data->status === "active" ? '#4CAF50' : '#ccc';
-                        $sliderTranslateX = $data->status === "active" ? '26px' : '2px';
-                        $sliderStyles = "position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background-color: white; border-radius: 50%; transition: transform 0.3s ease; transform: translateX($sliderTranslateX);";
-                        $status = '<div class="form-check form-switch" style="margin-left:40px; position: relative; width: 50px; height: 24px; background-color: ' . $backgroundColor . '; border-radius: 12px; transition: background-color 0.3s ease; cursor: pointer;">';
-                        $status .= '<input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" data-area-id="' . $data->id . '" name="status" style="position: absolute; width: 100%; height: 100%; opacity: 0; z-index: 2; cursor: pointer;">';
-                        $status .= '<span style="' . $sliderStyles . '"></span>';
-                        $status .= '<label for="customSwitch' . $data->id . '" class="form-check-label" style="margin-left: 10px;"></label>';
-                        $status .= '</div>';
-                        return $status;
-                    })
-                    ->addColumn('action', function ($data) {
-                        return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+            $data = CMS::where('page', PageEnum::HOME)->where('section', SectionEnum::TESTIMONIALS)->latest()->get();
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('title', function ($data) {
+                    return $data->title;
+                })
+                ->addColumn('description', function ($data) {
+                    return $data->description;
+                })
+                ->addColumn('status', function ($data) {
+                    $backgroundColor = $data->status === "active" ? '#4CAF50' : '#ccc';
+                    $sliderTranslateX = $data->status === "active" ? '26px' : '2px';
+                    $sliderStyles = "position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background-color: white; border-radius: 50%; transition: transform 0.3s ease; transform: translateX($sliderTranslateX);";
+                    $status = '<div class="form-check form-switch" style="margin-left:40px; position: relative; width: 50px; height: 24px; background-color: ' . $backgroundColor . '; border-radius: 12px; transition: background-color 0.3s ease; cursor: pointer;">';
+                    $status .= '<input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" data-area-id="' . $data->id . '" name="status" style="position: absolute; width: 100%; height: 100%; opacity: 0; z-index: 2; cursor: pointer;">';
+                    $status .= '<span style="' . $sliderStyles . '"></span>';
+                    $status .= '<label for="customSwitch' . $data->id . '" class="form-check-label" style="margin-left: 10px;"></label>';
+                    $status .= '</div>';
+                    return $status;
+                })
+                ->addColumn('action', function ($data) {
+                    return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                         <a href="' . route('cms.home.testimonial.edit', $data->id) . '" class="text-white btn btn-primary" title="Edit">
                             <i class="bi bi-pencil"></i>
                         </a>
@@ -47,11 +46,11 @@ class HomeTestimonialController extends Controller
                             <i class="fa fa-times"></i>
                         </a>
                     </div>';
-                    })
-                    ->rawColumns(['title', 'description', 'status', 'action'])
-                    ->make(true);
-            }
-
+                })                
+                ->rawColumns(['title', 'description', 'status', 'action'])
+                ->make(true);
+        }
+    
             return view('backend.layouts.cms.testimonials.index');
         } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
@@ -68,6 +67,7 @@ class HomeTestimonialController extends Controller
     {
         $validatedData = $request->validate([
             'title' => 'required|string|max:50',
+            'sub_title' => 'required|string|max:50',
             'description' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -82,9 +82,9 @@ class HomeTestimonialController extends Controller
             }
 
             if ($request->hasFile('image')) {
-                $testimonial = CMS::where('page', PageEnum::HOME->value)->where('section', SectionEnum::TESTIMONIALS->value)->first();
-                if (isset($testimonial->image)) {
-                    deleteImage($testimonial->image);
+                $banner = CMS::where('page', PageEnum::HOME->value)->where('section', SectionEnum::TESTIMONIALS->value)->first();
+                if(isset($banner->image)){
+                    deleteImage($banner->image);
                 }
 
                 $validatedData['image'] = uploadImage($request->file('image'), 'cms/home/testimonials', time() . '_' . $request->file('image')->getClientOriginalName());
@@ -100,14 +100,14 @@ class HomeTestimonialController extends Controller
 
     public function show(string $id)
     {
-        $choose = CMS::findOrFail($id);
-        return view("backend.layouts.cms.testimonials.update", compact("choose"));
+        $testimonial = CMS::findOrFail($id);
+        return view("backend.layouts.cms.testimonials.update", compact("testimonial"));
     }
 
     public function edit(string $id)
     {
-        $choose = CMS::findOrFail($id);
-        return view("backend.layouts.cms.testimonials.update", compact("choose"));
+        $testimonial = CMS::findOrFail($id);
+        return view("backend.layouts.cms.testimonials.update", compact("testimonial"));
     }
 
     public function update(Request $request, $id)
@@ -115,6 +115,7 @@ class HomeTestimonialController extends Controller
 
         $validatedData = $request->validate([
             'title' => 'nullable|string|max:50',
+            'sub_title' => 'nullable|string|max:50',
             'description' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -134,7 +135,7 @@ class HomeTestimonialController extends Controller
             }
 
             $icon->update($validatedData);
-            return redirect()->route('cms.testimonial')->with('t-success', 'Testimonial Updated successfully');
+            return redirect()->route('cms.testimonial')->with('t-success', 'Updated successfully');
         } catch (Exception $e) {
             return redirect()->back()->with('t-error', $e->getMessage());
         }

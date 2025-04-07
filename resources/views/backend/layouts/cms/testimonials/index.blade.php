@@ -32,7 +32,7 @@
                 <ul class="breadcrumb fw-semibold fs-base my-1">
                     <li class="breadcrumb-item text-muted"><a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">Home</a></li>
                     <li class="breadcrumb-item text-muted">CMS</li>
-                    <li class="breadcrumb-item text-muted">Why Choose Us</li>
+                    <li class="breadcrumb-item text-muted">Homepage</li>
                 </ul>
             </div>
         </div>
@@ -54,8 +54,9 @@
                                 <thead>
                                     <tr>
                                         <th>SI</th>
-                                        <th>Title</th>
-                                        <th>Description</th>
+                                        <th>Name</th>
+                                        <th>Designation</th>
+                                        <th>Review</th>
                                         <th>Status</th>
                                         <th>Action</th>
                                     </tr>
@@ -82,6 +83,7 @@
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex' },
                     { data: 'title', name: 'title' },
+                    { data: 'sub_title', name: 'sub_title' },
                     { data: 'description', name: 'description' },
                     { data: 'status', name: 'status' },
                     { data: 'action', name: 'action', orderable: false, searchable: false },

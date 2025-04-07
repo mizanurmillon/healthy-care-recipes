@@ -32,7 +32,7 @@
                 <ul class="breadcrumb fw-semibold fs-base my-1">
                     <li class="breadcrumb-item text-muted"><a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">Home</a></li>
                     <li class="breadcrumb-item text-muted">CMS</li>
-                    <li class="breadcrumb-item text-muted">Why Choose Us</li>
+                    <li class="breadcrumb-item text-muted">Homepage</li>
                 </ul>
             </div>
         </div>

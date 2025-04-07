@@ -63,7 +63,7 @@
                                 <div class="mt-3">
                                     <label class="form-label" for="image">Icon</label>
                                     <input
-                                        data-default-file="{{ isset($choose->image) ? asset($choose->image) : asset('backend/images/placeholder/image_placeholder.png') }}"
+                                        data-default-file="{{ isset($choose->image) }}"
                                         type="file" class="dropify form-control" id="image" name="image">
                                     @error('image')
                                         <span class="text-danger">{{ $message }}</span>

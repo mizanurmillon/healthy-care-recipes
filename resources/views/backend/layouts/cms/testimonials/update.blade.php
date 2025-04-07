@@ -35,39 +35,65 @@
             <div class="col-lg-12">
                 <div class="card-style settings-card-1 mb-30">
                     <div class="title mb-30 d-flex justify-content-between align-items-center">
-                        <h4>Add Testimonial</h4>
+                        <h4>Update Testimonial</h4>
                     </div>
                     <div class="profile-info">
                         <div class="card card-body mt-4">
                             <form method="post" action="{{ route('cms.home.testimonial.update', $testimonial->id ?? '') }}" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
-                                <div class="mt-3">
-                                    <label class="form-label" for="title">Title</label>
-                                    <input type="text" id="title" name="title"
-                                        value="{{ old('title') ?? ($testimonial->title ?? '') }}" class="form-control"
-                                        placeholder="Title">
-                                    @error('title')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
+                                <div class="col-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="title">Name</label>
+                                        <input type="text" class="form-control @error('title') is-invalid @enderror"
+                                            name="title" id="title" value="{{ $testimonial->title ?? '' }}"
+                                            placeholder="Enter client name" />
+                                        @error('title')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
                                 </div>
-        
-                                <div class="mt-3">
-                                    <label class="form-label" for="description">Description</label>
-                                    <textarea name="description" id="description" class="form-control">{{ old('description') ?? ($testimonial->description ?? '') }}</textarea>
-                                    @error('description')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
+
+                                <div class="col-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="sub_title">Designation</label>
+                                        <input type="text" class="form-control @error('sub_title') is-invalid @enderror"
+                                            name="sub_title" id="sub_title" value="{{ $testimonial->sub_title ?? '' }}"
+                                            placeholder="Enter client designation" />
+                                        @error('sub_title')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
                                 </div>
-        
-                                <div class="mt-3">
-                                    <label class="form-label" for="image">Icon</label>
-                                    <input
-                                        data-default-file="{{ isset($testimonial->image) ? asset($testimonial->image) : asset('backend/images/placeholder/image_placeholder.png') }}"
-                                        type="file" class="dropify form-control" id="image" name="image">
-                                    @error('image')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
+
+                                <div class="col-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="description">Review</label>
+                                        <input type="description" class="form-control @error('description') is-invalid @enderror"
+                                            placeholder="Enter client review" name="description" id="description"
+                                            value="{{ $testimonial->description ?? '' }}" />
+                                        @error('description')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="image">Profile Image</label>
+                                        <input type="file" name="image" class="dropify" data-default-file="{{ asset($testimonial->image) }}" />
+                                        @error('image')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
                                 </div>
         
                                 <div class="mt-3">
