@@ -178,7 +178,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['recipe.library.category.index', 'recipe.library.category.create', 'recipe.library.category.edit', 'recipe.library.index', 'recipe.library.create', 'recipe.library.edit']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['recipe.library.category.index', 'recipe.library.category.create', 'recipe.library.category.edit', 'recipe.library.index', 'recipe.library.create', 'recipe.library.edit','recipe.index','recipe.create', 'recipe.edit']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-utensils fs-2"></i>
@@ -203,6 +203,15 @@
                                     <span class="bullet bullet-dot"></span>
                                 </span>
                                 <span class="menu-title">All Category</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('recipe.index') }}"
+                                class="menu-link {{ request()->routeIs(['recipe.index','recipe.create', 'recipe.edit']) ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">All Recipe</span>
                             </a>
                         </div>
                     </div>

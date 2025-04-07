@@ -7,6 +7,8 @@ use App\Http\Controllers\Web\Backend\CMS\HomeTestimonialController;
 use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseUsController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\CategoryController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\RecipeLibraryController;
+use App\Http\Controllers\Web\Backend\RecipeLibrary\RecipeController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomePageController::class)->group(function () {
@@ -65,4 +67,14 @@ Route::middleware(['web', 'auth', 'admin'])->controller(RecipeLibraryController:
     Route::put('/recipe/library/update/{id}','update')->name('recipe.library.update');
     Route::delete('/recipe/library/destroy/{id}','destroy')->name('recipe.library.destroy');
     Route::get('/recipe/library/status/{id}','status')->name('recipe.library.status'); 
+});
+
+Route::middleware(['web', 'auth', 'admin'])->controller(RecipeController::class)->group(function () {
+    Route::get('/recipe','index')->name('recipe.index');
+    Route::get('/recipe/create','create')->name('recipe.create');
+    Route::post('/recipe/store','store')->name('recipe.store');
+    Route::get('/recipe/edit/{id}','edit')->name('recipe.edit');
+    Route::put('/recipe/update/{id}','update')->name('recipe.update');
+    Route::delete('/recipe/destroy/{id}','destroy')->name('recipe.destroy');  
+    Route::get('/recipe/status/{id}','status')->name('recipe.status');
 });
