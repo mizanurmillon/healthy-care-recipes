@@ -19,8 +19,9 @@ class Recipe extends Model
         'preparation_time',
         'cooking_time',
         'age_group',
-        'views',
         'status',
+        'nutrition_info',
+        'resource_link',
     ];
 
     public function user()
@@ -33,8 +34,24 @@ class Recipe extends Model
         return $this->belongsTo(RecipeLibrary::class);
     }
 
-    // public function getRecipeImageUrlAttribute()
-    // {
-    //     return asset('uploads/recipe/' . $this->recipe_image);
-    // }
+    public function ingredients()
+    {
+        return $this->hasMany(Ingredient::class);
+    }
+
+    public function instructions()
+    {
+        return $this->hasMany(RecipeInstruction::class);
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'recipe_categories');
+    }
+
+    public function tags()
+    {
+        return $this->hasMany(RecipeTag::class);
+    }
 }
+
