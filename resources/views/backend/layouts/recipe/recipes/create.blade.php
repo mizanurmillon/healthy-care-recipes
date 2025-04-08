@@ -41,31 +41,83 @@
                         <div class="card card-body mt-4">
                             <form method="post" action="{{ route('recipe.store') }}" enctype="multipart/form-data">
                                 @csrf
-                                <input type="text" name="user_id" value="{{ Auth::user()->id }}" hidden>
-                                <input type="text" name="recipe_library_id" value="1" hidden>
+                                <div class="mt-3">
+                                    <label class="form-label" for="recipe_library_id">Recipe Library</label>
+                                    <select name="recipe_library_id" id="recipe_library_id" class="form-control">
+                                        @foreach($libraries as $library)
+                                            <option value="{{ $library->id }}">{{ $library->diet_name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('recipe_library_id')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                                
+                            
                                 <div class="mt-3">
                                     <label class="form-label" for="recipe_name">Recipe Name</label>
-                                    <input type="text" id="recipe_name" name="recipe_name"
-                                        class="form-control"
-                                        placeholder="enter recipe name">
+                                    <input type="text" id="recipe_name" name="recipe_name" class="form-control" placeholder="Enter recipe name">
                                     @error('recipe_name')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
                                 </div>
-
+                            
                                 <div class="mt-3">
                                     <label class="form-label" for="recipe_image">Recipe Image</label>
-                                    <input
-                                        type="file" class="dropify form-control" id="recipe_image" name="recipe_image">
+                                    <input type="file" class="dropify form-control" id="recipe_image" name="recipe_image">
                                     @error('recipe_image')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
                                 </div>
-        
+                            
+                                <div class="mt-3">
+                                    <label class="form-label" for="recipe_video">Recipe Video</label>
+                                    <input type="file" class="form-control" id="recipe_video" name="recipe_video">
+                                    @error('recipe_video')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            
+                                <div class="mt-3">
+                                    <label class="form-label" for="serving_number">Serving Number</label>
+                                    <input type="number" id="serving_number" name="serving_number" class="form-control" min="1" placeholder="e.g., 4">
+                                    @error('serving_number')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            
+                                <div class="mt-3">
+                                    <label class="form-label" for="preparation_time">Preparation Time (minutes)</label>
+                                    <input type="number" id="preparation_time" name="preparation_time" class="form-control" min="1">
+                                    @error('preparation_time')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            
+                                <div class="mt-3">
+                                    <label class="form-label" for="cooking_time">Cooking Time (minutes)</label>
+                                    <input type="number" id="cooking_time" name="cooking_time" class="form-control" min="1">
+                                    @error('cooking_time')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            
+                                <div class="mt-3">
+                                    <label class="form-label" for="age_group">Age Group</label>
+                                    <select id="age_group" name="age_group" class="form-control">
+                                        <option value="child">Child</option>
+                                        <option value="teen">Teen</option>
+                                        <option value="adult" selected>Adult</option>
+                                    </select>
+                                    @error('age_group')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            
                                 <div class="mt-3">
                                     <button type="submit" class="btn btn-primary">Submit</button>
                                 </div>
-                            </form>
+                            </form>                            
                         </div>
                     </div>
                 </div>

@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
+use App\Models\RecipeLibrary;
 
 class RecipeController extends Controller
 {
@@ -58,40 +59,45 @@ class RecipeController extends Controller
 
     public function create()
     {
-        return view("backend.layouts.recipe.recipes.create");
+        $libraries = RecipeLibrary::all();
+        return view("backend.layouts.recipe.recipes.create", compact("libraries"));
     }
 
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'user_id'           => 'required|exists:users,id',
             'recipe_library_id' => 'required|exists:recipe_libraries,id',
             'recipe_name'       => 'required|string|max:100',
             'recipe_image'      => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'recipe_video'      => 'nullable|video',
-            'serving_number'    => 'nullable|integer',   
+            'recipe_video'      => 'nullable|mimes:mp4,mov,avi,wmv',
+            'serving_number'    => 'nullable|integer',
             'preparation_time'  => 'nullable|integer',
-            'cooking_time'      => 'nullable|integer',     
-            'age_group'         => 'nullable',
-            'views'             => 'nullable'
+            'cooking_time'      => 'nullable|integer',
+            'age_group'         => 'nullable|in:child,teen,adult',
+            'status'            => 'nullable|in:active,inactive',
         ]);
-
+    
         try {
+            $validatedData['user_id'] = Auth::user()->id;
+
             if ($request->hasFile('recipe_image')) {
-                $recipe = Recipe::where('status', 'active')->first();
-                if(isset($recipe->recipe_image)){
-                    deleteImage($recipe->recipe_image);
-                }
-
-                $validatedData['recipe_image'] = uploadImage($request->file('recipe_image'), 'recipe/recipes', time() . '_' . $request->file('recipe_image')->getClientOriginalName());
+                $imageName = time() . '_' . $request->file('recipe_image')->getClientOriginalName();
+                $validatedData['recipe_image'] = uploadImage($request->file('recipe_image'), 'recipe/recipes', $imageName);
             }
-
+    
+            if ($request->hasFile('recipe_video')) {
+                $videoName = time() . '_' . $request->file('recipe_video')->getClientOriginalName();
+                $validatedData['recipe_video'] = uploadImage($request->file('recipe_video'), 'recipe/videos', $videoName);
+            }
+    
             Recipe::create($validatedData);
+
             return redirect()->route('recipe.index')->with('t-success', 'Created successfully');
         } catch (Exception $e) {
             return redirect()->back()->with('t-error', $e->getMessage());
         }
     }
+    
 
 
     public function show(string $id)
@@ -103,34 +109,51 @@ class RecipeController extends Controller
     public function edit(string $id)
     {
         $recipe = Recipe::findOrFail($id);
-        return view("backend.layouts.recipe.recipes.update", compact("recipe"));
+        $libraries = RecipeLibrary::all();
+        return view("backend.layouts.recipe.recipes.update", compact('recipe','libraries'));
     }
 
     public function update(Request $request, $id)
     {
-
         $validatedData = $request->validate([
-            'recipe_name' => 'nullable|string|max:50',
-            'recipe_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'recipe_library_id' => 'required|exists:recipe_libraries,id',
+            'recipe_name'       => 'required|string|max:100',
+            'recipe_image'      => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'recipe_video'      => 'nullable|mimes:mp4,mov,avi,wmv',
+            'serving_number'    => 'nullable|integer',
+            'preparation_time'  => 'nullable|integer',
+            'cooking_time'      => 'nullable|integer',
+            'age_group'         => 'nullable|in:child,teen,adult',
+            'status'            => 'nullable|in:active,inactive',
         ]);
-
+    
         try {
             $recipe = Recipe::findOrFail($id);
-
+    
             if ($request->hasFile('recipe_image')) {
-                if (isset($recipe->recipe_image)) {
+                if ($recipe->recipe_image) {
                     deleteImage($recipe->recipe_image);
                 }
-
-                $validatedData['recipe_image'] = uploadImage($request->file('recipe_image'), 'recipe/recipes', time() . '_' . $request->file('recipe_image')->getClientOriginalName());
+                $imageName = time() . '_' . $request->file('recipe_image')->getClientOriginalName();
+                $validatedData['recipe_image'] = uploadImage($request->file('recipe_image'), 'recipe/recipes', $imageName);
             }
-
+    
+            if ($request->hasFile('recipe_video')) {
+                if ($recipe->recipe_video) {
+                    deleteImage($recipe->recipe_video); 
+                }
+                $videoName = time() . '_' . $request->file('recipe_video')->getClientOriginalName();
+                $validatedData['recipe_video'] = uploadImage($request->file('recipe_video'), 'recipe/videos', $videoName);
+            }
+    
             $recipe->update($validatedData);
+    
             return redirect()->route('recipe.index')->with('t-success', 'Updated successfully');
         } catch (Exception $e) {
             return redirect()->back()->with('t-error', $e->getMessage());
         }
     }
+    
 
 
     public function destroy(string $id)
