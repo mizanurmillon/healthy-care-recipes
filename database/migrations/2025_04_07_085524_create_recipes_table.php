@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('cooking_time')->nullable();    
             $table->enum('age_group', ['child', 'teen', 'adult'])->default('adult');
             $table->integer('views')->default(0);
-            $table->enum('status', ['active', 'inactive'])->default('inactive');
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

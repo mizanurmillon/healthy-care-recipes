@@ -73,9 +73,8 @@
                                 <div class="col-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="description">Review</label>
-                                        <input type="description" class="form-control @error('description') is-invalid @enderror"
-                                            placeholder="Enter client review" name="description" id="description"
-                                            value="{{ $testimonial->description ?? '' }}" />
+                                        <textarea type="description" class="form-control @error('description') is-invalid @enderror"
+                                            placeholder="Enter client review" name="description" id="description">{{ $testimonial->description ?? '' }}</textarea>
                                         @error('description')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -97,7 +96,7 @@
                                 </div>
         
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                    <button type="submit" class="btn btn-primary">Update</button>
                                 </div>
         
                             </form>
@@ -108,3 +107,13 @@
         </div>
     </div>
 @endsection
+
+@push('script')
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+@endpush
