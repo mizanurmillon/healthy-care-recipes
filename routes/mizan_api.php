@@ -2,8 +2,26 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Web\BlogController;
+use App\Http\Controllers\Api\Web\ReviewController;
+use App\Http\Controllers\Api\Web\WishlistController;
 
 Route::controller(BlogController::class)->group(function () {
     Route::get('/blogs', 'getAllBlogs');
     Route::get('/blog/{slug}', 'getBlogById');
+});
+
+Route::group(['middleware' => ['jwt.verify']], function () {
+
+    Route::controller(ReviewController::class)->group(function () {
+        Route::post('/review/{id}', 'store');
+    });
+
+    Route::controller(WishlistController::class)->group(function () {
+        Route::post('/wishlist/{id}', 'store');
+        Route::get('/wishlists', 'getWishlist');
+    });
+});
+
+Route::controller(ReviewController::class)->group(function () {
+    Route::get('/reviews/{id}', 'getReviews');
 });
