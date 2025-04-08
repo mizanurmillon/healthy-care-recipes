@@ -21,8 +21,10 @@ return new class extends Migration
             $table->enum('age_group', ['child', 'teen', 'adult'])->default('adult');
             $table->integer('views')->default(0);
             $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->text('nutrition_info')->nullable();
+            $table->string('resource_link')->nullable();
             $table->timestamps();
-        });
+        });   
     }
     
     public function down(): void

@@ -39,6 +39,10 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware(['web', 'auth', 'admin'])
                 ->prefix('admin')
                 ->group(base_path('routes/mizan_backend.php'));
+            
+            Route::middleware('api')
+                ->prefix('api')
+                ->group(base_path('routes/fahim_api.php'));
         }
     )
     ->withMiddleware(function (Middleware $middleware) {
