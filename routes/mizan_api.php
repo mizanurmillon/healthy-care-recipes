@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Web\BlogController;
 use App\Http\Controllers\Api\Web\ReviewController;
 use App\Http\Controllers\Api\Web\WishlistController;
+use App\Http\Controllers\Api\Web\Dashboard\RecipeController;
 
 Route::controller(BlogController::class)->group(function () {
     Route::get('/blogs', 'getAllBlogs');
@@ -19,6 +20,10 @@ Route::group(['middleware' => ['jwt.verify']], function () {
     Route::controller(WishlistController::class)->group(function () {
         Route::post('/wishlist/{id}', 'store');
         Route::get('/wishlists', 'getWishlist');
+    });
+
+    Route::controller(RecipeController::class)->group(function () {
+        Route::post('/recipe/store', 'store');
     });
 });
 

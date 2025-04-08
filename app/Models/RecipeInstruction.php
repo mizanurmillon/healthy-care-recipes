@@ -15,5 +15,10 @@ class RecipeInstruction extends Model
     {
         return $this->belongsTo(Recipe::class);
     }
+
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+     ];
 }
 
