@@ -68,9 +68,8 @@
                                     <div class="col-12 mt-4">
                                         <div class="input-style-1">
                                             <label for="description">Description</label>
-                                            <input type="description" class="form-control @error('description') is-invalid @enderror"
-                                                placeholder="Enter meal planner description" name="description" id="description"
-                                                value="{{ $planner->description ?? '' }}" />
+                                            <textarea type="description" class="form-control @error('description') is-invalid @enderror"
+                                                placeholder="Enter meal planner description" name="description" id="description">{{ $planner->description ?? '' }}</textarea>
                                             @error('description')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
@@ -125,5 +124,12 @@
         $(document).ready(function() {
             $('.dropify').dropify();
         });
+    </script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
     </script>
 @endpush

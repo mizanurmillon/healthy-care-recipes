@@ -35,7 +35,7 @@
             <div class="col-lg-12">
                 <div class="card-style settings-card-1 mb-30">
                     <div class="title mb-30 d-flex justify-content-between align-items-center">
-                        <h4>Add Why Choose Us Card</h4>
+                        <h4>Update Why Choose Us</h4>
                     </div>
                     <div class="profile-info">
                         <div class="card card-body mt-4">
@@ -71,7 +71,7 @@
                                 </div>
         
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                    <button type="submit" class="btn btn-primary">Update</button>
                                 </div>
         
                             </form>
@@ -82,3 +82,13 @@
         </div>
     </div>
 @endsection
+
+@push('script')
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+@endpush

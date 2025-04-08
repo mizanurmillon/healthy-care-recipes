@@ -73,9 +73,9 @@
                                     <div class="col-12 mt-4">
                                         <div class="input-style-1">
                                             <label for="description">Review</label>
-                                            <input type="description" class="form-control @error('description') is-invalid @enderror"
+                                            <textarea type="description" class="form-control @error('description') is-invalid @enderror"
                                                 placeholder="Enter client review" name="description" id="description"
-                                                value="" />
+                                                value=""></textarea>
                                             @error('description')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
@@ -109,3 +109,12 @@
     </div>
 @endsection
 
+@push('script')
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+@endpush
