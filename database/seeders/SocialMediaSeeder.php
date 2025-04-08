@@ -24,12 +24,12 @@ class SocialMediaSeeder extends Seeder {
                 'profile_link' => 'https://x.com/?lang=en',
                 'created_at'     => Carbon::now(),
             ],
-            [
-                'id'           => 3,
-                'social_media' => 'linkedin',
-                'profile_link' => 'https://bd.linkedin.com/',
-                'created_at'     => Carbon::now(),
-            ],
+            // [
+            //     'id'           => 3,
+            //     'social_media' => 'linkedin',
+            //     'profile_link' => 'https://bd.linkedin.com/',
+            //     'created_at'     => Carbon::now(),
+            // ],
             [
                 'id'           => 4,
                 'social_media' => 'instagram',

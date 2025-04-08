@@ -32,7 +32,7 @@ class SystemSettingController extends Controller {
     public function update(Request $request) {
         $validator = Validator::make($request->all(), [
             'title'          => 'nullable|string',
-            'email'          => 'required|email',
+            'email'          => 'nullable|email',
             'system_name'    => 'nullable|string',
             'copyright_text' => 'nullable|string',
             'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
