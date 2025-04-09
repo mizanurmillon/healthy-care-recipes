@@ -12,6 +12,7 @@ class Recipe extends Model
     protected $fillable = [
         'user_id',
         'recipe_library_id',
+        'category_id',
         'recipe_name',
         'recipe_image',
         'recipe_video',
@@ -23,6 +24,7 @@ class Recipe extends Model
         'nutrition_info',
         'resource_link',
     ];
+
 
     public function user()
     {
@@ -44,9 +46,9 @@ class Recipe extends Model
         return $this->hasMany(RecipeInstruction::class);
     }
 
-    public function categories()
+    public function category()
     {
-        return $this->belongsToMany(Category::class, 'recipe_categories');
+        return $this->belongsTo(Category::class);
     }
 
     public function tags()

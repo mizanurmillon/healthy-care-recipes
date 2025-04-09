@@ -80,10 +80,10 @@
                                 <!-- Category Dropdown -->
                                 <div class="mt-3">
                                     <label class="form-label" for="category_id">Category</label>
-                                    <select name="category_id[]" id="category_id" class="form-control">
+                                    <select name="category_id" id="category_id" class="form-control">
                                         @foreach ($categories as $category)
                                             <option value="{{ $category->id }}"
-                                                {{ $recipe->categories->contains($category->id) ? 'selected' : '' }}>
+                                                {{ $recipe->category_id == $category->id ? 'selected' : '' }}>
                                                 {{ $category->category_name }}
                                             </option>
                                         @endforeach
