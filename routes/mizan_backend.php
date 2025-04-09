@@ -12,3 +12,4 @@ Route::controller(BlogController::class)->group(function () {
     Route::post('/blog/status/{id}', 'status')->name('admin.blogs.status');
     Route::delete('/blog/destroy/{id}', 'destroy')->name('admin.blogs.destroy');
 });
+

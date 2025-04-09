@@ -39,7 +39,7 @@
                     <div class="card card-body">
                         <form method="POST" action="{{ route('system.update') }}" enctype="multipart/form-data">
                             @csrf
-                            <div class="row">
+                            {{-- <div class="row">
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
                                         <label for="title">Title:</label>
@@ -67,10 +67,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="row">
-                                <div class="col-md-6 mt-4">
+                                {{-- <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
                                         <label for="system_name">System Name:</label>
                                         <input type="text" placeholder="System Name" id="system_name"
@@ -82,9 +82,9 @@
                                             </span>
                                         @enderror
                                     </div>
-                                </div>
+                                </div> --}}
 
-                                <div class="col-md-6 mt-4">
+                                <div class="col-md-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="copyright_text">Copy Rights Text:</label>
                                         <input type="text" placeholder="Copy Rights Text" id="copyright_text"

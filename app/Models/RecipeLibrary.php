@@ -13,4 +13,9 @@ class RecipeLibrary extends Model
         'image',
         'status',
     ];
+
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+     ];
 }

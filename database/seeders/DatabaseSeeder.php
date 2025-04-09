@@ -19,5 +19,6 @@ class DatabaseSeeder extends Seeder
         $this->call(HomeCMSSeeder::class);
         $this->call(RecipeLibrarySeeder::class);
         $this->call(RecipeCategorySeeder::class);
+        $this->call(BlogsTableSeeder::class);
     }
 }
