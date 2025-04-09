@@ -133,11 +133,13 @@
                                 <div class="mt-3">
                                     <label class="form-label" for="age_group">Age Group</label>
                                     <select id="age_group" name="age_group" class="form-control">
-                                        <option value="child" {{ $recipe->age_group == 'child' ? 'selected' : '' }}>Child
+                                        <option value="teen" {{ $recipe->age_group == 'teen' ? 'selected' : '' }}>Teen (13-19 years)
                                         </option>
-                                        <option value="teen" {{ $recipe->age_group == 'teen' ? 'selected' : '' }}>Teen
+                                        <option value="adult" {{ $recipe->age_group == 'adult' ? 'selected' : '' }}>Adult (20-39 years)
                                         </option>
-                                        <option value="adult" {{ $recipe->age_group == 'adult' ? 'selected' : '' }}>Adult
+                                        <option value="middle" {{ $recipe->age_group == 'middle' ? 'selected' : '' }}>Middle adulthood (40-59 years)
+                                        </option>
+                                        <option value="senior" {{ $recipe->age_group == 'senior' ? 'selected' : '' }}>Senior Adult (60+)
                                         </option>
                                     </select>
                                     @error('age_group')

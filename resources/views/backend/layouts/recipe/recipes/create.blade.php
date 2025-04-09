@@ -113,9 +113,10 @@
                                 <div class="mt-3">
                                     <label class="form-label" for="age_group">Age Group</label>
                                     <select id="age_group" name="age_group" class="form-control">
-                                        <option value="child">Child</option>
-                                        <option value="teen">Teen</option>
-                                        <option value="adult" selected>Adult</option>
+                                        <option value="teen">Teen (13-19 years)</option>
+                                        <option value="adult" selected>Adult (20-39 years)</option>
+                                        <option value="middle">Middle adulthood (40-59 years)</option>
+                                        <option value="senior">Senior Adult (60+)</option>
                                     </select>
                                     @error('age_group')
                                         <span class="text-danger">{{ $message }}</span>
