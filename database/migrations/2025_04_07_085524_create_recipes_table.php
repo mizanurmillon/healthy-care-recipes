@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('recipe_library_id')->constrained('recipe_libraries')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->string('recipe_name');
             $table->string('recipe_image')->nullable();
             $table->string('recipe_video')->nullable();
@@ -26,7 +27,8 @@ return new class extends Migration
             $table->timestamps();
         });   
     }
-    
+
+
     public function down(): void
     {
         Schema::dropIfExists('recipes');
