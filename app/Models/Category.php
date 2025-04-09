@@ -15,7 +15,7 @@ class Category extends Model
         'updated_at',
     ];
 
-    public function recipe()
+    public function recipes()
     {
         return $this->belongsToMany(Recipe::class);
     }
