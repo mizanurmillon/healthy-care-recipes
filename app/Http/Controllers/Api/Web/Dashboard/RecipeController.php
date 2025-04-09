@@ -106,4 +106,21 @@ class RecipeController extends Controller
         return $this->success($data, 'Recipe created successfully', 200);
 
     }
+
+    public function getRecipes()
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return $this->error(null, 'User not found', 404);
+        }
+
+        $data = Recipe::where('user_id', $user->id)->get();
+
+        if (!$data) {
+            return $this->error(null, 'Recipes not found', 404);
+        }
+
+        return $this->success($data, 'Recipes fetched successfully', 200);
+    }
 }

@@ -12,19 +12,23 @@ Route::controller(BlogController::class)->group(function () {
 });
 
 Route::group(['middleware' => ['jwt.verify']], function () {
-
-    Route::controller(ReviewController::class)->group(function () {
-        Route::post('/review/{id}', 'store');
+    
+    Route::group(['middleware' => ['user']], function () {
+        Route::controller(ReviewController::class)->group(function () {
+            Route::post('/review/{id}', 'store');
+        });
+    
+        Route::controller(WishlistController::class)->group(function () {
+            Route::post('/wishlist/{id}', 'store');
+            Route::get('/wishlists', 'getWishlist');
+        });
+    
+        Route::controller(RecipeController::class)->group(function () {
+            Route::post('/recipe/store', 'store');
+            Route::get('/recipes', 'getRecipes');
+        });
     });
-
-    Route::controller(WishlistController::class)->group(function () {
-        Route::post('/wishlist/{id}', 'store');
-        Route::get('/wishlists', 'getWishlist');
-    });
-
-    Route::controller(RecipeController::class)->group(function () {
-        Route::post('/recipe/store', 'store');
-    });
+    
 });
 
 Route::controller(ReviewController::class)->group(function () {
