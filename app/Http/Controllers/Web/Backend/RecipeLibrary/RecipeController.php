@@ -124,7 +124,6 @@ class RecipeController extends Controller
                 RecipeInstruction::insert($instructions);
             }
 
-            $recipe->categories()->attach($request->category_id);
 
             return redirect()->route('recipe.index')->with('t-success', 'Recipe created successfully!');
         } catch (Exception $e) {
@@ -152,7 +151,7 @@ class RecipeController extends Controller
             'recipe_name'        => 'nullable|string|max:100',
             'recipe_image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'recipe_video'       => 'nullable|mimes:mp4,mov,avi,wmv',
-            'category_id'        => 'nullable|array|exists:categories,id',
+            'category_id'        => 'nullable|exists:categories,id',
             'recipe_library_id'  => 'nullable|exists:recipe_libraries,id',
             'tags'               => 'nullable|array',
             'tags.*'             => 'nullable|string|max:50',
@@ -173,6 +172,7 @@ class RecipeController extends Controller
 
             $recipe->recipe_name = $validatedData['recipe_name'] ?? $recipe->recipe_name;
             $recipe->recipe_library_id = $validatedData['recipe_library_id'] ?? $recipe->recipe_library_id;
+            $recipe->category_id = $validatedData['category_id'] ?? $recipe->category_id;
             $recipe->age_group = $validatedData['age_group'] ?? $recipe->age_group;
             $recipe->serving_number = $validatedData['serving_number'] ?? $recipe->serving_number;
             $recipe->preparation_time = $validatedData['preparation_time'] ?? $recipe->preparation_time;
@@ -189,12 +189,12 @@ class RecipeController extends Controller
                 $videoName = time() . '_' . $request->file('recipe_video')->getClientOriginalName();
                 $recipe->recipe_video = uploadImage($request->file('recipe_video'), 'recipe/videos', $videoName);
             }
-    
-            $recipe->save();
 
             if ($request->has('category_id')) {
-                $recipe->categories()->sync($request->category_id);
+                $recipe->category_id = $request->category_id;
             }
+
+            $recipe->save();
     
             if ($request->has('tags') && count($request->tags) > 0) {
                 $recipe->tags()->delete();
