@@ -31,7 +31,7 @@ class Recipe extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function recipeLibrary()
+    public function recipe_library()
     {
         return $this->belongsTo(RecipeLibrary::class);
     }
@@ -41,7 +41,7 @@ class Recipe extends Model
         return $this->hasMany(Ingredient::class);
     }
 
-    public function instructions()
+    public function recipe_instructions()
     {
         return $this->hasMany(RecipeInstruction::class);
     }
