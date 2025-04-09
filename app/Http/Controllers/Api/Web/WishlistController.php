@@ -40,7 +40,7 @@ class WishlistController extends Controller
         return $this->success($data, "Bookmark Created Successfully", 200);
     }
 
-    public function getWishlist()
+    public function getWishlist(Request $request)
     {
         $user = auth()->user();
 
@@ -48,11 +48,43 @@ class WishlistController extends Controller
             return $this->error([], "Unauthorized", 404);
         }
 
-        $data = Wishlist::with('recipe:id,user_id,recipe_library_id,recipe_name,recipe_image,serving_number,preparation_time,cooking_time,age_group', 'recipe.user:id,name', 'recipe.recipeLibrary:id,diet_name')->where('user_id', $user->id)->get();
+        $item = 10;
+
+        $query = Wishlist::with([
+            'recipe:id,user_id,recipe_library_id,category_id,recipe_name,recipe_image,serving_number,preparation_time,cooking_time,age_group,views',
+            'recipe.user:id,name',
+            'recipe.recipeLibrary:id,diet_name',
+            'recipe.category:id,category_name',
+        ])
+        ->where('user_id', $user->id);
+
+        if($request->item != null) {
+            $item = $request->item;
+        }
+
+        if ($request->has('category_id') && $request->category_id != '') {
+            $query->whereHas('recipe', function ($q) use ($request) {
+                $q->where('category_id', $request->category_id);
+            });
+        }
+
+        $wishlistCount = $query->count();
+
+        $data = $query->paginate($item);
+
+        $data->each(function ($wishlist) {
+            $wishlist->recipe->reviews_avg = $wishlist->recipe->reviews->avg('rating');
+            unset($wishlist->recipe->reviews);
+        });
 
         if (!$data) {
             return $this->error([], "Wishlist Not Found", 404);
         }
+
+        $data =[
+            'wishlist_count' => $wishlistCount,
+            'wishlist' => $data
+        ];
 
         return $this->success($data, "Wishlist Found Successfully", 200);
     }

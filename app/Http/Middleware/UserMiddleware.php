@@ -3,11 +3,13 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class UserMiddleware
 {
+    use ApiResponse;
     /**
      * Handle an incoming request.
      *

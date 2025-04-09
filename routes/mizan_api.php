@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\Web\BlogController;
 use App\Http\Controllers\Api\Web\ReviewController;
 use App\Http\Controllers\Api\Web\WishlistController;
 use App\Http\Controllers\Api\Web\Dashboard\RecipeController;
+use App\Http\Controllers\Api\Web\Dashboard\CategoryController;
+use App\Http\Controllers\Api\Web\Dashboard\RecipeUpdateController;
 
 Route::controller(BlogController::class)->group(function () {
     Route::get('/blogs', 'getAllBlogs');
@@ -26,6 +28,16 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::controller(RecipeController::class)->group(function () {
             Route::post('/recipe/store', 'store');
             Route::get('/recipes', 'getRecipes');
+            Route::get('/recipe/{id}', 'RecipeDetails');
+            
+        });
+
+        Route::controller(RecipeUpdateController::class)->group(function () {
+            Route::post('/recipe/update/{id}', 'update');
+        });
+
+        Route::controller(CategoryController::class)->group(function () {
+            Route::get('/get-categories', 'getCategories');
         });
     });
     
