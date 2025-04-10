@@ -201,7 +201,7 @@
                                 <div class="mt-3">
                                     <label class="form-label">Instruction Steps</label>
                                     <div id="instructions-wrapper">
-                                        @foreach ($recipe->instructions as $instruction)
+                                        @foreach ($instructions as $instruction)
                                             <div class="input-group mb-2">
                                                 <input type="text" name="instructions[]" class="form-control"
                                                     value="{{ old('instructions[]', $instruction->step) }}"

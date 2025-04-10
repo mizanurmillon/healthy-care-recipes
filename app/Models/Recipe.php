@@ -41,7 +41,7 @@ class Recipe extends Model
         return $this->hasMany(Ingredient::class);
     }
 
-    public function recipe_instructions()
+    public function instructions()
     {
         return $this->hasMany(RecipeInstruction::class);
     }
