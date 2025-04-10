@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Web\CMS\HomeController;
+use App\Http\Controllers\Api\Web\CMS\MealPlanningCardController;
 use App\Http\Controllers\Api\Web\RecipeLibrary\RecipeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Web\RecipeLibrary\CategoryController;
@@ -24,7 +25,10 @@ Route::controller(RecipeController::class)->group(function () {
 Route::controller(HomeController::class)->group(function(){
     Route::get('/cms/home-banner','getHomeBanner');
     Route::get('/cms/meal-planner','getMealPlanner');
+    Route::get('/cms/share-your-recipe','getShareYourRecipe');
+    Route::get('/cms/meal-planning-by-age-group','getMealPlanningByAgeGroup');
 });
 
 Route::get('/cms/testimonial', [TestimonialController::class, 'getTestimonials']);
 Route::get('/cms/why-choose-us', [WhyChooseUsController::class, 'getWhyChooseUs']);
+Route::get('/cms/meal-planner-card', [MealPlanningCardController::class, 'getMealPlanningCard']);

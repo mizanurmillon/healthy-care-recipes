@@ -19,7 +19,7 @@ class TestimonialController extends Controller
                 ->where('section', SectionEnum::TESTIMONIALS->value)
                 ->where('status', 'active')
                 ->latest()
-                ->get();
+                ->get(['title','sub_title', 'description', 'image']);
 
             if ($data->isEmpty()) {
                 return $this->error([], 'No testimonials found', 404);

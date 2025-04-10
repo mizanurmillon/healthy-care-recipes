@@ -49,4 +49,39 @@ class HomeController extends Controller
             return $this->error([], $e->getMessage(), 500);
         }
     }
+
+    public function getShareYourRecipe()
+    {
+        try {
+            $data = CMS::where('page', PageEnum::HOME->value)
+                              ->where('section', SectionEnum::SHARE_YOUR_RECIPE->value)
+                              ->get(['description', 'btn_text', 'image']);
+
+            if (!$data) {
+                return $this->error([], 'Share Your Recipe not found', 404);
+            }
+
+            return $this->success($data, 'Share Your Recipe cms fetched successfully', 200);
+
+        } catch (Exception $e) {
+            return $this->error([], $e->getMessage(), 500);
+        }
+    }
+    public function getMealPlanningByAgeGroup()
+    {
+        try {
+            $data = CMS::where('page', PageEnum::HOME->value)
+                              ->where('section', SectionEnum::MEAL_PLANNING_BY_AGE_GROUP->value)
+                              ->get(['title','description']);
+
+            if (!$data) {
+                return $this->error([], 'Meal Planning By Age Group not found', 404);
+            }
+
+            return $this->success($data, 'Meal Planning By Age Group cms fetched successfully', 200);
+
+        } catch (Exception $e) {
+            return $this->error([], $e->getMessage(), 500);
+        }
+    }
 }
