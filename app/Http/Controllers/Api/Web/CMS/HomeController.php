@@ -14,96 +14,39 @@ class HomeController extends Controller
 {
     use ApiResponse;
 
-    public function homeBanner(Request $request)
+    public function getHomeBanner()
     {
-        $validatedData = $request->validate([
-            'title'         => 'nullable|string|max:255',
-            'description'   => 'nullable',
-            'btn_text'      => 'nullable|string|max:255',
-            'image'         => 'image|mimes:jpeg,png,jpg|max:4096',
-        ]);
-
         try {
-            $validatedData['page'] = PageEnum::HOME->value;
-            $validatedData['section'] = SectionEnum::HOME_BANNER->value;
+            $data = CMS::where('page', PageEnum::HOME->value)
+                        ->where('section', SectionEnum::HOME_BANNER->value)
+                        ->get(['title', 'description', 'btn_text', 'image']);
 
-            if ($request->hasFile('image')) {
-                $banner = CMS::where('page', PageEnum::HOME->value)
-                            ->where('section', SectionEnum::HOME_BANNER->value)
-                            ->first();
-
-                if (isset($banner->image)) {
-                    deleteImage($banner->image);
-                }
-
-                $validatedData['image'] = uploadImage(
-                    $request->file('image'),
-                    'cms/home/banner',
-                    time() . '_' . $request->file('image')->getClientOriginalName()
-                );
+            if (!$data) {
+                return $this->error([], 'Home Banner not found', 404);
             }
 
-            $pageSection = CMS::where('page', $validatedData['page'])
-                            ->where('section', $validatedData['section']);
+            return $this->success($data, 'Home Banner fetched successfully', 200);
 
-            if ($pageSection->exists()) {
-                $pageSection->update($validatedData);
-            } else {
-                CMS::create($validatedData);
-            }
-
-            return $this->success([], 'Banner updated successfully', 200);
         } catch (Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
     }
 
-    public function mealPlanner(Request $request)
+    public function getMealPlanner()
     {
-        $validatedData = $request->validate([
-            'title'         => 'nullable|string|max:255',
-            'description'   => 'nullable',
-            'btn_text'      => 'nullable|string|max:255',
-            'image'         => 'image|mimes:jpeg,png,jpg|max:4096',
-        ]);
-
         try {
-            $validatedData['page'] = PageEnum::HOME->value;
-            $validatedData['section'] = SectionEnum::OUR_MEAL_PLANNER->value;
+            $data = CMS::where('page', PageEnum::HOME->value)
+                              ->where('section', SectionEnum::OUR_MEAL_PLANNER->value)
+                              ->get(['title', 'description', 'btn_text', 'image']);
 
-            // Handle file upload if image exists
-            if ($request->hasFile('image')) {
-                $mealPlanner = CMS::where('page', PageEnum::HOME->value)
-                                  ->where('section', SectionEnum::OUR_MEAL_PLANNER->value)
-                                  ->first();
-
-                // Delete existing image if it exists
-                if (isset($mealPlanner->image)) {
-                    deleteImage($mealPlanner->image);
-                }
-
-                // Upload new image
-                $validatedData['image'] = uploadImage(
-                    $request->file('image'),
-                    'cms/home/meal_planner',
-                    time() . '_' . $request->file('image')->getClientOriginalName()
-                );
+            if (!$data) {
+                return $this->error([], 'Meal Planner not found', 404);
             }
 
-            // Check if the section already exists and update or create new
-            $pageSection = CMS::where('page', $validatedData['page'])
-                            ->where('section', $validatedData['section']);
+            return $this->success($data, 'Meal Planner fetched successfully', 200);
 
-            if ($pageSection->exists()) {
-                $pageSection->update($validatedData);
-            } else {
-                CMS::create($validatedData);
-            }
-
-            return $this->success([], 'Meal planner section updated successfully', 200);
         } catch (Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
     }
 }
-
