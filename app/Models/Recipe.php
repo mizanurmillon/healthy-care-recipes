@@ -56,6 +56,11 @@ class Recipe extends Model
         return $this->hasMany(RecipeTag::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
     protected $hidden = [
         'created_at',
         'updated_at',

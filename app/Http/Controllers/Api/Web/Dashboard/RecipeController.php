@@ -1,49 +1,48 @@
 <?php
-
 namespace App\Http\Controllers\Api\Web\Dashboard;
 
-use App\Models\Recipe;
-use App\Models\RecipeTag;
+use App\Http\Controllers\Controller;
 use App\Models\Ingredient;
+use App\Models\Recipe;
+use App\Models\RecipeInstruction;
+use App\Models\RecipeTag;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
-use App\Models\RecipeInstruction;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 
 class RecipeController extends Controller
 {
     use ApiResponse;
-    
+
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(),[
-            'recipe_name'        => 'required|string|max:100',
-            'recipe_image'       => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'recipe_video'       => 'nullable|mimes:mp4,mov,avi,wmv|max:20480',
-            'category_id'        => 'required|exists:categories,id',
-            'recipe_library_id'  => 'required|exists:recipe_libraries,id',
-            'tags'               => 'nullable|array',
-            'tags.*'             => 'nullable|string|max:50',
-            'age_group'          => 'required',
-            'serving_number'     => 'nullable|integer',
-            'preparation_time'   => 'nullable|integer',
-            'cooking_time'       => 'nullable|integer',
-            'ingredients'        => 'nullable|array',
-            'ingredients.*'      => 'nullable|string|max:255',
-            'instructions'       => 'nullable|array',
-            'instructions.*'     => 'nullable|string|max:500',
-            'nutrition_info'     => 'nullable|string',
-            'resource_link'      => 'nullable|url',
+        $validator = Validator::make($request->all(), [
+            'recipe_name'       => 'required|string|max:100',
+            'recipe_image'      => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'recipe_video'      => 'nullable|mimes:mp4,mov,avi,wmv|max:20480',
+            'category_id'       => 'required|exists:categories,id',
+            'recipe_library_id' => 'required|exists:recipe_libraries,id',
+            'tags'              => 'nullable|array',
+            'tags.*'            => 'nullable|string|max:50',
+            'age_group'         => 'required',
+            'serving_number'    => 'nullable|integer',
+            'preparation_time'  => 'nullable|integer',
+            'cooking_time'      => 'nullable|integer',
+            'ingredients'       => 'nullable|array',
+            'ingredients.*'     => 'nullable|string|max:255',
+            'instructions'      => 'nullable|array',
+            'instructions.*'    => 'nullable|string|max:500',
+            'nutrition_info'    => 'nullable|string',
+            'resource_link'     => 'nullable|url',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), $validator->errors()->first(), 404);       
+            return $this->error($validator->errors(), $validator->errors()->first(), 404);
         }
 
         $user = auth()->user();
 
-        if (!$user) {
+        if (! $user) {
             return $this->error(null, 'User not found', 404);
         }
 
@@ -55,48 +54,49 @@ class RecipeController extends Controller
         if ($request->hasFile('recipe_video')) {
             $video     = $request->file('recipe_video');
             $videoName = uploadImage($video, 'recipe');
-        }else{
+        } else {
             $videoName = null;
         }
-        
+
         $data = Recipe::create([
-            'user_id' => $user->id,
-            'recipe_name' => $request->recipe_name,
-            'recipe_image' => $imageName,
-            'recipe_video' => $videoName,
-            'category_id' => $request->category_id,
+            'user_id'           => $user->id,
+            'recipe_name'       => $request->recipe_name,
+            'recipe_image'      => $imageName,
+            'recipe_video'      => $videoName,
+            'category_id'       => $request->category_id,
             'recipe_library_id' => $request->recipe_library_id,
-            'age_group' => $request->age_group,
-            'serving_number' => $request->serving_number,
-            'preparation_time' => $request->preparation_time,
-            'cooking_time' => $request->cooking_time,
-            'nutrition_info' => $request->nutrition_info,
-            'resource_link' => $request->resource_link,
+            'age_group'         => $request->age_group,
+            'serving_number'    => $request->serving_number,
+            'preparation_time'  => $request->preparation_time,
+            'cooking_time'      => $request->cooking_time,
+            'nutrition_info'    => $request->nutrition_info,
+            'resource_link'     => $request->resource_link,
+            'status'            => 'inactive',
         ]);
 
-        if($request->tags){
-            foreach($request->tags as $tag){
+        if ($request->tags) {
+            foreach ($request->tags as $tag) {
                 $tag = RecipeTag::create([
                     'recipe_id' => $data->id,
-                    'tag_name' => $tag,
+                    'tag_name'  => $tag,
                 ]);
             }
         }
 
-        if($request->ingredients){
-            foreach($request->ingredients as $ingredient){
+        if ($request->ingredients) {
+            foreach ($request->ingredients as $ingredient) {
                 $ingredient = Ingredient::create([
-                    'recipe_id' => $data->id,
+                    'recipe_id'       => $data->id,
                     'ingredient_name' => $ingredient,
                 ]);
             }
         }
 
-        if($request->instructions){
-            foreach($request->instructions as $instruction){
+        if ($request->instructions) {
+            foreach ($request->instructions as $instruction) {
                 $instruction = RecipeInstruction::create([
                     'recipe_id' => $data->id,
-                    'step' => $instruction,
+                    'step'      => $instruction,
                 ]);
             }
         }
@@ -106,4 +106,82 @@ class RecipeController extends Controller
         return $this->success($data, 'Recipe created successfully', 200);
 
     }
+
+    public function getRecipes(Request $request)
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return $this->error(null, 'User not found', 404);
+        }
+
+        $item = 10;
+
+        $query = Recipe::with(
+            'user:id,name',
+            'category:id,category_name',
+            'recipeLibrary:id,diet_name'
+        )
+        ->select('id', 'user_id', 'recipe_library_id', 'category_id', 'recipe_name', 'recipe_image', 'serving_number', 'preparation_time', 'cooking_time', 'age_group','views')       
+        ->withAvg('reviews', 'rating')
+        ->where('user_id', $user->id);
+
+        // Check if there's a search term
+        if ($request->has('search') && $request->search != '') {
+            $query->where('recipe_name', 'like', '%' . $request->search . '%');
+        }
+
+        // Check if there's a category filter
+        if ($request->has('category_id') && $request->category_id != '') {
+            $query->where('category_id', $request->category_id);
+        }
+
+        // Get the total count before pagination
+        $total = $query->count();
+
+        if ($request->has('item') && $request->item != '') {
+            $item = $request->item;
+        }
+
+        // Paginate after applying the search filter
+        $data = $query->paginate($item);
+
+        // Format average rating
+        $data->getCollection()->transform(function ($recipe) {
+            if (isset($recipe->reviews_avg_rating)) {
+                $recipe->reviews_avg_rating = round($recipe->reviews_avg_rating, 1); // Round to 1 decimal place
+            }
+            return $recipe;
+        });
+
+        if ($data->isEmpty()) {
+            return $this->error(null, 'Recipes not found', 404);
+        }
+
+        $response = [
+            'total'   => $total,
+            'recipes' => $data,
+        ];
+
+        return $this->success($response, 'Recipes fetched successfully', 200);
+    }
+
+    public function RecipeDetails($id)
+    {
+        $user = auth()->user();
+
+        $data = Recipe::with(
+            'tags',
+            'ingredients',
+            'instructions',
+        )
+        ->where('user_id', $user->id)
+        ->where('id', $id)->first();
+
+        if (! $data) {
+            return $this->error(null, 'Recipe not found', 404);
+        }
+        return $this->success($data, 'Recipe fetched successfully', 200);
+    }
+
 }

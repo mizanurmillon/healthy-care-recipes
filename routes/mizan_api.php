@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\Web\BlogController;
 use App\Http\Controllers\Api\Web\ReviewController;
 use App\Http\Controllers\Api\Web\WishlistController;
 use App\Http\Controllers\Api\Web\Dashboard\RecipeController;
+use App\Http\Controllers\Api\Web\Dashboard\CategoryController;
+use App\Http\Controllers\Api\Web\Dashboard\RecipeUpdateController;
+use App\Http\Controllers\Api\Web\MealPlansController;
 
 Route::controller(BlogController::class)->group(function () {
     Route::get('/blogs', 'getAllBlogs');
@@ -12,19 +15,37 @@ Route::controller(BlogController::class)->group(function () {
 });
 
 Route::group(['middleware' => ['jwt.verify']], function () {
+    
+    Route::group(['middleware' => ['user']], function () {
+        Route::controller(ReviewController::class)->group(function () {
+            Route::post('/review/{id}', 'store');
+        });
+    
+        Route::controller(WishlistController::class)->group(function () {
+            Route::post('/wishlist/{id}', 'store');
+            Route::get('/wishlists', 'getWishlist');
+        });
+    
+        Route::controller(RecipeController::class)->group(function () {
+            Route::post('/recipe/store', 'store');
+            Route::get('/recipes', 'getRecipes');
+            Route::get('/recipe/{id}', 'RecipeDetails');
+            
+        });
 
-    Route::controller(ReviewController::class)->group(function () {
-        Route::post('/review/{id}', 'store');
-    });
+        Route::controller(RecipeUpdateController::class)->group(function () {
+            Route::post('/recipe/update/{id}', 'update');
+        });
 
-    Route::controller(WishlistController::class)->group(function () {
-        Route::post('/wishlist/{id}', 'store');
-        Route::get('/wishlists', 'getWishlist');
-    });
+        Route::controller(CategoryController::class)->group(function () {
+            Route::get('/get-categories', 'getCategories');
+        });
 
-    Route::controller(RecipeController::class)->group(function () {
-        Route::post('/recipe/store', 'store');
+        Route::controller(MealPlansController::class)->group(function () {
+            Route::post('/meal-plans/{id}', 'store');
+        });
     });
+    
 });
 
 Route::controller(ReviewController::class)->group(function () {
