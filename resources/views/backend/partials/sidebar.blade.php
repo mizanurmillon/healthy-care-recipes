@@ -86,64 +86,6 @@
                 </div> --}}
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['profile.setting', 'stripe.setting', 'paypal.setting', 'dynamic_page.*', 'system.index', 'mail.setting', 'social.index']) ? 'active show' : '' }} menu-accordion">
-                    <span class="menu-link">
-                        <span class="menu-icon">
-                            <i class="fa-solid fa-gear fs-2"></i>
-                        </span>
-                        <span class="menu-title">Setting</span>
-                        <span class="menu-arrow"></span>
-                    </span>
-                    <div class="menu-sub menu-sub-accordion">
-                        <div class="menu-item">
-                            <a href="{{ route('profile.setting') }}"
-                                class="menu-link {{ request()->routeIs('profile.setting') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Profile Setting</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('system.index') }}"
-                                class="menu-link {{ request()->routeIs('system.index') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">System Setting</span>
-                            </a>
-                        </div>
-                        {{-- <div class="menu-item">
-                            <a href="{{ route('dynamic_page.index') }}"
-                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Dynamic Page</span>
-                            </a>
-                        </div> --}}
-                        <div class="menu-item">
-                            <a href="{{ route('mail.setting') }}"
-                                class="menu-link {{ request()->routeIs('mail.setting') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Mail Setting</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('social.index') }}"
-                                class="menu-link {{ request()->routeIs('social.index') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Social Media</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div data-kt-menu-trigger="click"
                     class="menu-item {{ request()->routeIs(['cms.home', 'cms.whyChooseUs', 'cms.ourMealPlanner', 'cms.shareYourRecipe', 'cms.mealPlanning', 'cms.mealPlannerCard', 'cms.testimonial', 'cms.home.why-choose-us.create', 'cms.home.why-choose-us.edit', 'cms.home.testimonial.create', 'cms.home.testimonial.edit', 'cms.meal-planner-card.create', 'cms.meal-planner-card.edit']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
@@ -220,7 +162,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['recipe.library.category.index', 'recipe.library.category.create', 'recipe.library.category.edit', 'recipe.library.index', 'recipe.library.create', 'recipe.library.edit','recipe.index','recipe.create', 'recipe.edit']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['recipe.library.category.index', 'recipe.library.category.create', 'recipe.library.category.edit', 'recipe.library.index', 'recipe.library.create', 'recipe.library.edit', 'recipe.index', 'recipe.create', 'recipe.edit']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-utensils fs-2"></i>
@@ -240,7 +182,7 @@
                         </div>
                         <div class="menu-item">
                             <a href="{{ route('recipe.library.category.index') }}"
-                                class="menu-link {{ request()->routeIs(['recipe.library.category.index','recipe.library.category.create', 'recipe.library.category.edit']) ? 'active' : '' }}">
+                                class="menu-link {{ request()->routeIs(['recipe.library.category.index', 'recipe.library.category.create', 'recipe.library.category.edit']) ? 'active' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -249,11 +191,69 @@
                         </div>
                         <div class="menu-item">
                             <a href="{{ route('recipe.index') }}"
-                                class="menu-link {{ request()->routeIs(['recipe.index','recipe.create', 'recipe.edit']) ? 'active' : '' }}">
+                                class="menu-link {{ request()->routeIs(['recipe.index', 'recipe.create', 'recipe.edit']) ? 'active' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
                                 <span class="menu-title">All Recipe</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['profile.setting', 'stripe.setting', 'paypal.setting', 'dynamic_page.*', 'system.index', 'mail.setting', 'social.index']) ? 'active show' : '' }} menu-accordion">
+                    <span class="menu-link">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-gear fs-2"></i>
+                        </span>
+                        <span class="menu-title">Setting</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('profile.setting') }}"
+                                class="menu-link {{ request()->routeIs('profile.setting') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Profile Setting</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('system.index') }}"
+                                class="menu-link {{ request()->routeIs('system.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">System Setting</span>
+                            </a>
+                        </div>
+                        {{-- <div class="menu-item">
+                        <a href="{{ route('dynamic_page.index') }}"
+                            class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Dynamic Page</span>
+                        </a>
+                    </div> --}}
+                        <div class="menu-item">
+                            <a href="{{ route('mail.setting') }}"
+                                class="menu-link {{ request()->routeIs('mail.setting') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Mail Setting</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('social.index') }}"
+                                class="menu-link {{ request()->routeIs('social.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Social Media</span>
                             </a>
                         </div>
                     </div>
