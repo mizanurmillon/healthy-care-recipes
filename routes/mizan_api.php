@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Web\WishlistController;
 use App\Http\Controllers\Api\Web\Dashboard\RecipeController;
 use App\Http\Controllers\Api\Web\Dashboard\CategoryController;
 use App\Http\Controllers\Api\Web\Dashboard\RecipeUpdateController;
+use App\Http\Controllers\Api\Web\MealPlansController;
 
 Route::controller(BlogController::class)->group(function () {
     Route::get('/blogs', 'getAllBlogs');
@@ -38,6 +39,10 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
         Route::controller(CategoryController::class)->group(function () {
             Route::get('/get-categories', 'getCategories');
+        });
+
+        Route::controller(MealPlansController::class)->group(function () {
+            Route::post('/meal-plans/{id}', 'store');
         });
     });
     
