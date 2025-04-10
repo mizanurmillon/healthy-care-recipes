@@ -5,6 +5,9 @@ use App\Http\Controllers\Web\Backend\CMS\HomeOurMealPlannerController;
 use App\Http\Controllers\Web\Backend\CMS\HomePageController;
 use App\Http\Controllers\Web\Backend\CMS\HomeTestimonialController;
 use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseUsController;
+use App\Http\Controllers\Web\Backend\CMS\MealPlannerCardController;
+use App\Http\Controllers\Web\Backend\CMS\MealPlanningByAgeGroupController;
+use App\Http\Controllers\Web\Backend\CMS\ShareYourRecipeController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\CategoryController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\RecipeLibraryController;
 use App\Http\Controllers\Web\Backend\RecipeLibrary\RecipeController;
@@ -34,6 +37,27 @@ Route::middleware(['web', 'auth', 'admin'])->controller(HomeWhyChooseUsControlle
 Route::middleware(['web', 'auth', 'admin'])->controller(HomeOurMealPlannerController::class)->group(function () {
     Route::get('/cms/our-meal-planner','ourMealPlanner')->name('cms.ourMealPlanner'); 
     Route::put('/cms/home-our-meal-planner/update','update')->name('cms.home.our-meal-planner.update');
+});
+
+
+Route::middleware(['web', 'auth', 'admin'])->controller(ShareYourRecipeController::class)->group(function () {
+    Route::get('/cms/share-your-recipe','shareYourRecipe')->name('cms.shareYourRecipe'); 
+    Route::put('/cms/share-your-recipe/update','update')->name('cms.home.share-your-recipe.update');
+});
+
+Route::middleware(['web', 'auth', 'admin'])->controller(MealPlanningByAgeGroupController::class)->group(function () {
+    Route::get('/cms/meal-planning','mealPlanning')->name('cms.mealPlanning'); 
+    Route::put('/cms/meal-planning/update','update')->name('cms.meal-planning.update');
+});
+
+Route::middleware(['web', 'auth', 'admin'])->controller(MealPlannerCardController::class)->group(function () {
+    Route::get('/cms/meal-planner-card','mealPlannerCard')->name('cms.mealPlannerCard');
+    Route::get('/cms/meal-planner-card/create','create')->name('cms.meal-planner-card.create');
+    Route::post('/cms/meal-planner-card/store','store')->name('cms.meal-planner-card.store');
+    Route::get('/cms/meal-planner-card/edit/{id}','edit')->name('cms.meal-planner-card.edit');
+    Route::put('/cms/meal-planner-card/update/{id}','update')->name('cms.meal-planner-card.update');
+    Route::delete('/cms/meal-planner-card/destroy/{id}','destroy')->name('cms.meal-planner-card.destroy');
+    Route::get('/cms/meal-planner-card/status/{id}','status')->name('cms.meal-planner-card.status');
 });
 
 Route::middleware(['web', 'auth', 'admin'])->controller(HomeTestimonialController::class)->group(function () {

@@ -69,6 +69,16 @@ class HomeCMSSeeder extends Seeder
         CMS::insert([
             [
                 'page'          => PageEnum::HOME->value,
+                'section'       => SectionEnum::SHARE_YOUR_RECIPE->value,
+                'description'   => '<p>‘Your Healthy Recipe’ is what you need for you and your family members dietary foods, even you can share your healthy foods with community or people</p>',
+                'btn_text'      => 'Share your recipe',
+                'image'         => 'backend/images/cms/share_your_recipe.png'
+            ]
+        ]);
+        
+        CMS::insert([
+            [
+                'page'          => PageEnum::HOME->value,
                 'section'       => SectionEnum::TESTIMONIALS->value,
                 'title'         => 'Sarah Jamil',
                 'sub_title'     => 'Freelancer',

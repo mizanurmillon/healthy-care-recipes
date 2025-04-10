@@ -56,6 +56,7 @@
                                         <th>SI</th>
                                         <th>Name</th>
                                         <th>Designation</th>
+                                        <th>Image</th>
                                         <th>Review</th>
                                         <th>Status</th>
                                         <th>Action</th>
@@ -81,11 +82,12 @@
                 serverSide: true,
                 ajax: '{{ route('cms.testimonial') }}',
                 columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false },
                     { data: 'title', name: 'title' },
-                    { data: 'sub_title', name: 'sub_title' },
-                    { data: 'description', name: 'description' },
-                    { data: 'status', name: 'status' },
+                    { data: 'sub_title', name: 'sub_title', orderable: false },
+                    { data: 'image', name: 'image', orderable: false  },
+                    { data: 'description', name: 'description', orderable: false  },
+                    { data: 'status', name: 'status', orderable: false, searchable: false },
                     { data: 'action', name: 'action', orderable: false, searchable: false },
                 ],
             });

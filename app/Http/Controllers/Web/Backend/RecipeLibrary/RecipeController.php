@@ -142,17 +142,18 @@ class RecipeController extends Controller
         $recipe = Recipe::findOrFail($id);
         $libraries = RecipeLibrary::all();
         $categories = Category::all();
-        return view("backend.layouts.recipe.recipes.update", compact('recipe', 'libraries', 'categories'));
+        $instructions = RecipeInstruction::where('recipe_id', $id)->get();
+        return view("backend.layouts.recipe.recipes.update", compact('recipe', 'libraries', 'categories', 'instructions'));
     }
-
+    
     public function update(Request $request, $id)
     {
         $validatedData = $request->validate([
-            'recipe_name'        => 'nullable|string|max:100',
+            'recipe_name'        => 'required|string|max:100',
             'recipe_image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'recipe_video'       => 'nullable|mimes:mp4,mov,avi,wmv',
-            'category_id'        => 'nullable|exists:categories,id',
-            'recipe_library_id'  => 'nullable|exists:recipe_libraries,id',
+            'category_id'        => 'required|exists:categories,id',
+            'recipe_library_id'  => 'required|exists:recipe_libraries,id',
             'tags'               => 'nullable|array',
             'tags.*'             => 'nullable|string|max:50',
             'age_group'          => 'nullable|in:teen,adult,middle,senior',
@@ -169,54 +170,43 @@ class RecipeController extends Controller
     
         try {
             $recipe = Recipe::findOrFail($id);
-
-            $recipe->recipe_name = $validatedData['recipe_name'] ?? $recipe->recipe_name;
-            $recipe->recipe_library_id = $validatedData['recipe_library_id'] ?? $recipe->recipe_library_id;
-            $recipe->category_id = $validatedData['category_id'] ?? $recipe->category_id;
-            $recipe->age_group = $validatedData['age_group'] ?? $recipe->age_group;
-            $recipe->serving_number = $validatedData['serving_number'] ?? $recipe->serving_number;
-            $recipe->preparation_time = $validatedData['preparation_time'] ?? $recipe->preparation_time;
-            $recipe->cooking_time = $validatedData['cooking_time'] ?? $recipe->cooking_time;
-            $recipe->nutrition_info = $validatedData['nutrition_info'] ?? $recipe->nutrition_info;
-            $recipe->resource_link = $validatedData['resource_link'] ?? $recipe->resource_link;
+            
+            $recipe->update($validatedData);
     
             if ($request->hasFile('recipe_image')) {
                 $imageName = time() . '_' . $request->file('recipe_image')->getClientOriginalName();
-                $recipe->recipe_image = uploadImage($request->file('recipe_image'), 'recipe/recipes', $imageName);
+                $validatedData['recipe_image'] = uploadImage($request->file('recipe_image'), 'recipe/recipes', $imageName);
+                $recipe->update(['recipe_image' => $validatedData['recipe_image']]);
             }
     
             if ($request->hasFile('recipe_video')) {
                 $videoName = time() . '_' . $request->file('recipe_video')->getClientOriginalName();
-                $recipe->recipe_video = uploadImage($request->file('recipe_video'), 'recipe/videos', $videoName);
+                $validatedData['recipe_video'] = uploadImage($request->file('recipe_video'), 'recipe/videos', $videoName);
+                $recipe->update(['recipe_video' => $validatedData['recipe_video']]);
             }
-
-            if ($request->has('category_id')) {
-                $recipe->category_id = $request->category_id;
-            }
-
-            $recipe->save();
     
-            if ($request->has('tags') && count($request->tags) > 0) {
-                $recipe->tags()->delete();
+            if ($request->has('tags')) {
+                $recipe->tags()->delete(); 
                 foreach ($request->tags as $tag) {
                     $recipe->tags()->create(['tag_name' => $tag]);
                 }
             }
-
-            if ($request->has('ingredients') && count($request->ingredients) > 0) {
-                $recipe->ingredients()->delete();
-                foreach ($request->ingredients as $ingredient) {
-                    $recipe->ingredients()->create(['ingredient_name' => $ingredient]);
-                }
-            }
     
-            if ($request->has('instructions') && count($request->instructions) > 0) {
-                $recipe->instructions()->delete();
-                foreach ($request->instructions as $instruction) {
-                    $recipe->instructions()->create(['step' => $instruction]);
-                }
+            if ($request->has('ingredients')) {
+                $recipe->ingredients()->delete();
+                $ingredients = array_map(function ($ingredient) use ($recipe) {
+                    return ['recipe_id' => $recipe->id, 'ingredient_name' => $ingredient];
+                }, $request->ingredients);
+                Ingredient::insert($ingredients);
             }
-            
+
+            if ($request->has('instructions')) {
+                $recipe->instructions()->delete();
+                $instructions = array_map(function ($instruction) use ($recipe) {
+                    return ['recipe_id' => $recipe->id, 'step' => $instruction];
+                }, $request->instructions);
+                RecipeInstruction::insert($instructions);
+            }
     
             return redirect()->route('recipe.index')->with('t-success', 'Recipe updated successfully!');
         } catch (Exception $e) {
@@ -224,7 +214,6 @@ class RecipeController extends Controller
         }
     }
     
-
 
     public function destroy(string $id)
     {
