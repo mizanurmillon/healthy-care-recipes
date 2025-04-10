@@ -17,11 +17,6 @@ class Category extends Model
 
     public function recipes()
     {
-        return $this->belongsToMany(Recipe::class);
-    }
-
-    public function recipes()
-    {
         return $this->hasMany(Recipe::class);
     }
 }

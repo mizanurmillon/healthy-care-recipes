@@ -14,7 +14,7 @@ class RecipeController extends Controller
 
     public function getSingleRecipe($id)
     {
-        $recipe = Recipe::with(['user', 'recipe_library', 'category', 'ingredients', 'tags', 'recipe_instructions'])
+        $recipe = Recipe::with(['user', 'recipe_library', 'category', 'ingredients', 'tags', 'instructions'])
             ->where('status', 'active')
             ->find($id);
 
@@ -33,10 +33,10 @@ class RecipeController extends Controller
             'recipe_creator' => $recipe->user->name ?? 'N/A',
             'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
             'category_name' => $recipe->category->category_name ?? 'N/A',
-            'tag_names' => $recipe->tags->pluck('tag_name') ?? 'N/A',
+            'tag_names' => $recipe->tags ?? 'N/A',
             'total_ingredients' => $recipe->ingredients->count(),
-            'ingredients' => $recipe->ingredients->pluck('ingredient_name'),
-            'instructions' => $recipe->recipe_instructions->pluck('step'),
+            'ingredients' => $recipe->ingredients,
+            'instructions' => $recipe->instructions,
             'nutritions' => $recipe->nutrition_info,
             'resource_link' => $recipe->resource_link,
         ];
