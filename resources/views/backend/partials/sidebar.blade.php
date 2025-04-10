@@ -144,7 +144,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['cms.home', 'cms.whyChooseUs', 'cms.ourMealPlanner', 'cms.testimonial', 'cms.home.why-choose-us.create', 'cms.home.why-choose-us.edit', 'cms.home.testimonial.create', 'cms.home.testimonial.edit']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['cms.home', 'cms.whyChooseUs', 'cms.ourMealPlanner', 'cms.shareYourRecipe', 'cms.mealPlanning', 'cms.mealPlannerCard', 'cms.testimonial', 'cms.home.why-choose-us.create', 'cms.home.why-choose-us.edit', 'cms.home.testimonial.create', 'cms.home.testimonial.edit', 'cms.meal-planner-card.create', 'cms.meal-planner-card.edit']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-layer-group fs-2"></i>
@@ -181,12 +181,39 @@
                             </a>
                         </div>
                         <div class="menu-item">
+                            <a href="{{ route('cms.shareYourRecipe') }}"
+                                class="menu-link {{ request()->routeIs('cms.shareYourRecipe') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Share Your Recipe</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
                             <a href="{{ route('cms.testimonial') }}"
                                 class="menu-link {{ request()->routeIs(['cms.testimonial', 'cms.home.testimonial.create', 'cms.home.testimonial.edit']) ? 'active' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
                                 <span class="menu-title">Testimonials</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('cms.mealPlanning') }}"
+                                class="menu-link {{ request()->routeIs('cms.mealPlanning') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Meal Planning by age group</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('cms.mealPlannerCard') }}"
+                                class="menu-link {{ request()->routeIs(['cms.mealPlannerCard', 'cms.meal-planner-card.create', 'cms.meal-planner-card.edit']) ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Meal planning card</span>
                             </a>
                         </div>
                     </div>

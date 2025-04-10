@@ -304,7 +304,7 @@ class RecipeSeeder extends Seeder
         ]);
 
         // Recipe four
-        $$recipeId = Recipe::insertGetId([
+        $recipeId = Recipe::insertGetId([
             'user_id' => 1,
             'recipe_library_id' => 4,
             'category_id' => 6,
@@ -324,24 +324,61 @@ class RecipeSeeder extends Seeder
         ]);
 
         RecipeTag::insert([
-            ['recipe_id' => $$recipeId, 'tag_name' => 'Gluten free', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'tag_name' => 'Quick snack', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'tag_name' => 'Gluten free', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'tag_name' => 'Quick snack', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
         ]);
 
         Ingredient::insert([
-            ['recipe_id' => $$recipeId, 'ingredient_name' => '1 cup Greek yogurt', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'ingredient_name' => '1/2 cup granola (gluten-free)', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'ingredient_name' => '1 cup fresh strawberries (sliced)', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'ingredient_name' => '1 tbsp honey', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 cup Greek yogurt', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1/2 cup granola (gluten-free)', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 cup fresh strawberries (sliced)', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 tbsp honey', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
         ]);
 
         RecipeInstruction::insert([
-            ['recipe_id' => $$recipeId, 'step' => 'In a glass or jar, layer half of the yogurt.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'step' => 'Add a layer of granola and sliced strawberries.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'step' => 'Repeat the layers with the remaining ingredients.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
-            ['recipe_id' => $$recipeId, 'step' => 'Drizzle honey on top before serving.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'In a glass or jar, layer half of the yogurt.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'Add a layer of granola and sliced strawberries.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'Repeat the layers with the remaining ingredients.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'Drizzle honey on top before serving.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
         ]);
 
+        // Recipe five
+        $recipeId = Recipe::insertGetId([
+            'user_id' => 3,
+            'recipe_library_id' => 2,
+            'category_id' => 2,
+            'recipe_name' => 'Avocado Toast',
+            'recipe_image' => 'backend/images/recipe_library/recipe.png',
+            'recipe_video' => 'backend/videos/recipe.mp4',
+            'serving_number' => 2,
+            'preparation_time' => 10,
+            'cooking_time' => 0,
+            'age_group' => 'teen',
+            'views' => 0,
+            'status' => 'active',   
+            'nutrition_info' => 'Calories: 200-250 calories<br>Fiber: 2-3 grams<br>Protein: 10-15 grams<br>Fat: 5-10 grams<br>Carbohydrates: 25-30 grams',
+            'resource_link' => 'https://example.com/avocado-toast',
+            'created_at' => Carbon::now(),
+            'updated_at' => Carbon::now(),
+        ]);
+
+        RecipeTag::insert([
+            ['recipe_id' => $recipeId, 'tag_name' => 'Egg free', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'tag_name' => 'Quick snack', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+        ]);
+
+        Ingredient::insert([
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 avocado', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 slice whole grain bread', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 tbsp olive oil', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'ingredient_name' => '1 tbsp lemon juice', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+        ]);
+
+        RecipeInstruction::insert([
+            ['recipe_id' => $recipeId, 'step' => 'Toast the whole grain bread.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'Slice the avocado and drizzle with olive oil and lemon juice.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['recipe_id' => $recipeId, 'step' => 'Place the avocado slices on top of the toasted bread.', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+        ]);
 
     }
 }

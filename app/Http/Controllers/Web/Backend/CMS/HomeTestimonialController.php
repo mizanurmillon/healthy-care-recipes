@@ -23,6 +23,13 @@ class HomeTestimonialController extends Controller
                 ->addColumn('title', function ($data) {
                     return $data->title;
                 })
+                ->addColumn('image', function ($data) {
+                    if ($data->image) {
+                        $imageUrl = url($data->image);
+                        return '<img src="' . $imageUrl . '" width="50px" height="50px">';
+                    }
+                    return '<span class="text-muted">No Image</span>';
+                })
                 ->addColumn('description', function ($data) {
                     return $data->description;
                 })
@@ -47,7 +54,7 @@ class HomeTestimonialController extends Controller
                         </a>
                     </div>';
                 })                
-                ->rawColumns(['title', 'description', 'status', 'action'])
+                ->rawColumns(['title', 'image', 'description', 'status', 'action'])
                 ->make(true);
         }
     
