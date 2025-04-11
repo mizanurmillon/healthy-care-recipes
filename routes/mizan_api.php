@@ -43,6 +43,7 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
         Route::controller(MealPlansController::class)->group(function () {
             Route::post('/meal-plans/{id}', 'store');
+            Route::get('/get-meal-plans', 'getPlans');
         });
     });
     
