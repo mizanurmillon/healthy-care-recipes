@@ -53,7 +53,7 @@ class WishlistController extends Controller
         $query = Wishlist::with([
             'recipe:id,user_id,recipe_library_id,category_id,recipe_name,recipe_image,serving_number,preparation_time,cooking_time,age_group,views',
             'recipe.user:id,name',
-            'recipe.recipeLibrary:id,diet_name',
+            'recipe.recipe_library:id,diet_name',
             'recipe.category:id,category_name',
         ])
         ->where('user_id', $user->id);
