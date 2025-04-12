@@ -54,9 +54,9 @@
                                     <div class="col-12 mt-4">
                                         <div class="input-style-1">
                                             <label for="title">Title</label>
-                                            <input type="text" class="form-control @error('title') is-invalid @enderror"
-                                                name="title" id="title" value="{{ $banner->title ?? '' }}"
-                                                placeholder="Enter banner title" />
+                                            <textarea type="text" class="form-control @error('title') is-invalid @enderror"
+                                                name="title" id="title"
+                                                placeholder="Enter banner title">{{ $banner->title ?? '' }}</textarea>
                                             @error('title')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
@@ -160,6 +160,13 @@
     <script>
         ClassicEditor
             .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#title'))
             .catch(error => {
                 console.error(error);
             });

@@ -20,6 +20,7 @@ Route::controller(RecipeLibraryController::class)->group(function () {
 Route::controller(RecipeController::class)->group(function () {
     Route::get('/recipes','getAllRecipes');
     Route::get('/single-recipe/{id}', 'getSingleRecipe');
+    Route::get('/trending-recipes', 'getTrendingRecipes');
 });
 
 Route::controller(HomeController::class)->group(function(){

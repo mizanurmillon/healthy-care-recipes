@@ -15,8 +15,8 @@ class HomeCMSSeeder extends Seeder
             [
                 'page'          => PageEnum::HOME->value,
                 'section'       => SectionEnum::HOME_BANNER->value,
-                'title'         => 'Baby Bites to Golden Delights – Healthy Recipes & Tips for All thys',
-                'description'   => 'Discover delicious, age-appropriate recipes tailored to every stage of life. Eat healthier, plan smarter, and enjoy meals that fit your lifestyle!',
+                'title'         => '<p>Baby Bites to Golden Delights – Healthy Recipes &amp; Tips for All thys</p>',
+                'description'   => '<p>Discover delicious, age-appropriate recipes tailored to every stage of life. Eat healthier, plan smarter, and enjoy meals that fit your lifestyle!</p>',
                 'btn_text'      => 'Explore all recipes',
                 'image'         => 'backend/images/cms/banner_one.png',
                 'image_one'         => 'backend/images/cms/banner_two.png',
