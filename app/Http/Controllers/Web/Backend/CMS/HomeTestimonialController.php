@@ -83,11 +83,6 @@ class HomeTestimonialController extends Controller
             $validatedData['page'] = PageEnum::HOME->value;
             $validatedData['section'] = SectionEnum::TESTIMONIALS->value;
 
-            $counting = CMS::where('page', $validatedData['page'])->where('section', $validatedData['section'])->count();
-            if ($counting >= 3) {
-                return redirect()->back()->with('t-error', 'Maximum 3 Item You Can Add');
-            }
-
             if ($request->hasFile('image')) {
                 $banner = CMS::where('page', PageEnum::HOME->value)->where('section', SectionEnum::TESTIMONIALS->value)->first();
                 if(isset($banner->image)){
