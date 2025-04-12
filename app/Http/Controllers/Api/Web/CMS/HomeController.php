@@ -19,7 +19,7 @@ class HomeController extends Controller
         try {
             $data = CMS::where('page', PageEnum::HOME->value)
                         ->where('section', SectionEnum::HOME_BANNER->value)
-                        ->get(['title', 'description', 'btn_text', 'image']);
+                        ->get(['title', 'description', 'btn_text', 'image', 'image_one', 'image_two', 'image_three']);
 
             if (!$data) {
                 return $this->error([], 'Home Banner not found', 404);
