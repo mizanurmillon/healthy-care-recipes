@@ -22,6 +22,8 @@ class HomeCMSSeeder extends Seeder
                 'image_one'         => 'backend/images/cms/banner_two.png',
                 'image_two'         => 'backend/images/cms/banner_three.png',
                 'image_three'         => 'backend/images/cms/banner_four.png',  
+                'created_at'    => now(),
+                'updated_at'    => now()
             ]
         ]);
 
@@ -31,28 +33,36 @@ class HomeCMSSeeder extends Seeder
                 'section'       => SectionEnum::WHY_CHOOSE_US->value,
                 'title'         => 'Recipe library',
                 'description'   => 'A recipe-sharing website helps food lovers discover, create, and share recipes while growing a community.',
-                'image'         => 'backend/images/cms/frame_one.png'
+                'image'         => 'backend/images/cms/frame_one.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ],
             [
                 'page'          => PageEnum::HOME->value,
                 'section'       => SectionEnum::WHY_CHOOSE_US->value,
                 'title'         => 'Recipe Sharing',
                 'description'   => 'A recipe-sharing website helps food lovers discover, create, and share recipes while growing a community.',
-                'image'         => 'backend/images/cms/frame_two.png'
+                'image'         => 'backend/images/cms/frame_two.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ],
             [
                 'page'          => PageEnum::HOME->value,
                 'section'       => SectionEnum::WHY_CHOOSE_US->value,
                 'title'         => 'Meal planner',
                 'description'   => 'A recipe-sharing website helps food lovers discover, create, and share recipes while growing a community.',
-                'image'         => 'backend/images/cms/frame_three.png'
+                'image'         => 'backend/images/cms/frame_three.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ],
             [
                 'page'          => PageEnum::HOME->value,
                 'section'       => SectionEnum::WHY_CHOOSE_US->value,
                 'title'         => 'Dietary filters',
                 'description'   => 'A recipe-sharing website helps food lovers discover, create, and share recipes while growing a community.',
-                'image'         => 'backend/images/cms/frame_four.png'
+                'image'         => 'backend/images/cms/frame_four.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ],
         ]);
 
@@ -65,7 +75,9 @@ class HomeCMSSeeder extends Seeder
                                     <p>Simply select your desired meals for the week, and our tool automatically organizes them into a structured meal plan. Plus,with the built-in grocery list feature, you can generate a shopping list in seconds—no more forgetting key ingredients!</p>
                                     <p>Adjust portion sizes, swap recipes, and track your nutritional intake to ensure balanced meals for the whole family. With our Meal Planner, cooking becomes stress-free, organized, and fun!</p>',
                 'btn_text'      => 'Explore more',
-                'image'         => 'backend/images/cms/meal_planner.png'
+                'image'         => 'backend/images/cms/meal_planner.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ]
         ]);
 
@@ -75,7 +87,9 @@ class HomeCMSSeeder extends Seeder
                 'section'       => SectionEnum::SHARE_YOUR_RECIPE->value,
                 'description'   => '<p>‘Your Healthy Recipe’ is what you need for you and your family members dietary foods, even you can share your healthy foods with community or people</p>',
                 'btn_text'      => 'Share your recipe',
-                'image'         => 'backend/images/cms/share_your_recipe.png'
+                'image'         => 'backend/images/cms/share_your_recipe.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ]
         ]);
         
@@ -86,7 +100,9 @@ class HomeCMSSeeder extends Seeder
                 'title'         => 'Sarah Jamil',
                 'sub_title'     => 'Freelancer',
                 'description'   => 'I love that this site tailors recipes by age! It’s a lifesaver for finding nutritious meals my kids enjoy while meeting my own dietary needs.',
-                'image'         => 'backend/images/cms/client_one.png'
+                'image'         => 'backend/images/cms/client_one.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ],
             [
                 'page'          => PageEnum::HOME->value,
@@ -94,7 +110,9 @@ class HomeCMSSeeder extends Seeder
                 'title'         => 'John Doe',
                 'sub_title'     => 'Businessman',
                 'description'   => 'I love that this site tailors recipes by age! It’s a lifesaver for finding nutritious meals my kids enjoy while meeting my own dietary needs.',
-                'image'         => 'backend/images/cms/client_two.png'
+                'image'         => 'backend/images/cms/client_two.png',
+                'created_at'    => now(),
+                'updated_at'    => now()
             ]
         ]);
     }
