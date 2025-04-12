@@ -9,6 +9,7 @@ use App\Traits\ApiResponse;
 use App\Models\Category;
 use App\Models\RecipeView;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class RecipeController extends Controller
 {
@@ -122,7 +123,9 @@ class RecipeController extends Controller
             ->take(10)
             ->get();
 
+        
         $data = $recipes->map(function ($recipe) {
+            $user = User::where('id', 2)->first();
             return [
                 'id' => $recipe->id,
                 'recipe_name' => $recipe->recipe_name,
@@ -136,7 +139,7 @@ class RecipeController extends Controller
                 'category_name' => $recipe->category->category_name ?? 'N/A',
                 'tag_names' => $recipe->tags ?? 'N/A',
                 'views' => $recipe->views,
-                'is_wishlisted' => Auth::check() ? Auth::user()->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
+                'is_wishlisted' => $user->wishlists()->where('recipe_id', $recipe->id)->exists(),
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
             ];
         });

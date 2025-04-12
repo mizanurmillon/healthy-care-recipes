@@ -72,7 +72,7 @@ class User extends Authenticatable implements JWTSubject
 
     public function wishlists()
     {
-        return $this->hasMany(Wishlist::class);
+        return $this->hasMany(Wishlist::class, 'user_id');
     }
 
 }
