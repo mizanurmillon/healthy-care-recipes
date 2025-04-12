@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('page');
             $table->string('section');
-            $table->string('slug')->nullable();
             $table->string('title')->nullable();
             $table->string('sub_title')->nullable();
             $table->longText('description')->nullable();
-            $table->longText('sub_description')->nullable();
-            $table->longText('icon')->nullable();
             $table->longText('image')->nullable();
+            $table->longText('image_one')->nullable();
+            $table->longText('image_two')->nullable();
+            $table->longText('image_three')->nullable();
             $table->string('btn_text')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

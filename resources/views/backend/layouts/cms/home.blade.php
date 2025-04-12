@@ -94,9 +94,42 @@
 
                                     <div class="col-12 mt-4">
                                         <div class="input-style-1">
-                                            <label for="image">Banner Image</label>
-                                            <input type="file" class="dropify" name="image" data-default-file="{{ isset($banner->image) ? asset($banner->image) : '' }}" />
+                                            <label for="image">Banner Image One</label>
+                                            <input type="file" class="dropify" name="image" data-default-file="{{ asset($banner->image) }}" />
                                             @error('image')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <div class="input-style-1">
+                                            <label for="image_one">Banner Image Two</label>
+                                            <input type="file" class="dropify" name="image_one" data-default-file="{{ asset($banner->image_one) }}" />
+                                            @error('image_one')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <div class="input-style-1">
+                                            <label for="image_two">Banner Image Three</label>
+                                            <input type="file" class="dropify" name="image_two" data-default-file="{{ asset($banner->image_two) }}" />
+                                            @error('image_two')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <div class="input-style-1">
+                                            <label for="image_three">Banner Image Four</label>
+                                            <input type="file" class="dropify" name="image_three" data-default-file="{{ asset($banner->image_three) }}" />
+                                            @error('image_three')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
