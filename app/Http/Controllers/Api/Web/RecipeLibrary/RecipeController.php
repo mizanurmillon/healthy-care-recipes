@@ -25,18 +25,20 @@ class RecipeController extends Controller
             return $this->error([], 'Recipe not found', 404);
         }
 
-        $user_id = Auth::user()->id ?? 1;
-        $ip_address = request()->ip();
-        $already_viewed = RecipeView::where('recipe_id', $recipe->id)->where('user_id', $user_id)->where('ip_address', $ip_address)->exists();
+        // $user_id = Auth::user()->id ?? 1;
+        // $ip_address = request()->ip();
+        // $already_viewed = RecipeView::where('recipe_id', $recipe->id)->where('ip_address', $ip_address)->exists();
 
-        if (!$already_viewed) {
-            $recipe->increment('views');
-            RecipeView::create([
-                'recipe_id' => $recipe->id,
-                'user_id' => $user_id,
-                'ip_address' => $ip_address
-            ]);
-        }
+        // if (!$already_viewed) {
+        //     $recipe->increment('views');
+        //     RecipeView::create([
+        //         'recipe_id' => $recipe->id,
+        //         // 'user_id' => $user_id,
+        //         'ip_address' => $ip_address
+        //     ]);
+        // }
+
+        $recipe->increment('views');
 
         $data = [
             'id' => $recipe->id,
@@ -125,7 +127,8 @@ class RecipeController extends Controller
 
         
         $data = $recipes->map(function ($recipe) {
-            $user = User::where('id', 2)->first();
+            // $user = User::where('id', 2)->first();
+            // $user = Auth::user();
             return [
                 'id' => $recipe->id,
                 'recipe_name' => $recipe->recipe_name,
@@ -139,7 +142,7 @@ class RecipeController extends Controller
                 'category_name' => $recipe->category->category_name ?? 'N/A',
                 'tag_names' => $recipe->tags ?? 'N/A',
                 'views' => $recipe->views,
-                'is_wishlisted' => $user->wishlists()->where('recipe_id', $recipe->id)->exists(),
+                // 'is_wishlisted' => $user->wishlists()->where('recipe_id', $recipe->id)->exists(),
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
             ];
         });
