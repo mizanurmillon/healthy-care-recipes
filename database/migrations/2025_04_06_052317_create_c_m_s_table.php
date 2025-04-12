@@ -22,6 +22,9 @@ return new class extends Migration
             $table->longText('sub_description')->nullable();
             $table->longText('icon')->nullable();
             $table->longText('image')->nullable();
+            $table->longText('image_one')->nullable();
+            $table->longText('image_two')->nullable();
+            $table->longText('image_three')->nullable();
             $table->string('btn_text')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

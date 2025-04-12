@@ -18,7 +18,10 @@ class HomeCMSSeeder extends Seeder
                 'title'         => 'Baby Bites to Golden Delights – Healthy Recipes & Tips for All thys',
                 'description'   => 'Discover delicious, age-appropriate recipes tailored to every stage of life. Eat healthier, plan smarter, and enjoy meals that fit your lifestyle!',
                 'btn_text'      => 'Explore all recipes',
-                'image'         => 'backend/images/cms/home_banner.png'  
+                'image'         => 'backend/images/cms/banner_one.png',
+                'image_one'         => 'backend/images/cms/banner_two.png',
+                'image_two'         => 'backend/images/cms/banner_three.png',
+                'image_three'         => 'backend/images/cms/banner_four.png',  
             ]
         ]);
 
