@@ -128,7 +128,7 @@ class RecipeSeeder extends Seeder
         
         // Recipe two
         $recipeId = Recipe::insertGetId([
-            'user_id' => 2,
+            'user_id' => 4,
             'recipe_library_id' => 3,
             'category_id' => 5,
             'recipe_name' => 'Chocolate Chip Cookies',
@@ -265,7 +265,7 @@ class RecipeSeeder extends Seeder
 
         // Recipe three
         $recipeId = Recipe::insertGetId([
-            'user_id' => 1,
+            'user_id' => 2,
             'recipe_library_id' => 2,
             'category_id' => 6,
             'recipe_name' => 'Avocado Toast with Egg',
@@ -305,7 +305,7 @@ class RecipeSeeder extends Seeder
 
         // Recipe four
         $recipeId = Recipe::insertGetId([
-            'user_id' => 1,
+            'user_id' => 2,
             'recipe_library_id' => 4,
             'category_id' => 6,
             'recipe_name' => 'Strawberry Yogurt Parfait',

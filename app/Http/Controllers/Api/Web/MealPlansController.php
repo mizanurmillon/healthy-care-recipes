@@ -1,10 +1,11 @@
 <?php
 namespace App\Http\Controllers\Api\Web;
 
-use App\Http\Controllers\Controller;
+use App\Models\Meal;
 use App\Models\MealPlan;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 
 class MealPlansController extends Controller
@@ -76,34 +77,64 @@ class MealPlansController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        
-        $mealPlans = MealPlan::with('meals.recipe:id,recipe_name')
-            ->where('user_id', $user->id)
-            ->get();
+        $mealPlans = MealPlan::with('meals.recipe:id,recipe_name', 'category:id,category_name')
+            ->where('user_id', $user->id);
 
-        
-        $groupedByDate = $mealPlans->groupBy('date')->map(function ($plans, $date) {
-            
-            $allMeals = $plans->flatMap(function ($plan) {
-                return $plan->meals;
-            });
+        if ($request->category_id) {
+            $mealPlans = $mealPlans->where('category_id', $request->category_id);
+        }
 
-            
-            $mealNames = collect($allMeals)->pluck('recipe.recipe_name')->filter()->values();
+        if ($request->filled('month')) {
+            $mealPlans = $mealPlans->whereMonth('date', intval($request->month));
+        }
 
-            
-            $finalMeals = [];
-            for ($i = 0; $i < 7; $i++) {
-                $finalMeals[] = $mealNames[$i] ?? 'No meal';
+        $mealPlans = $mealPlans->get();
+
+        // Group by date
+        $groupedByDate = $mealPlans->groupBy('date');
+
+        // Format for tableData style
+        $formatted = [];
+        $idCounter = 1;
+
+        foreach ($groupedByDate as $date => $plans) {
+            $items = collect();
+
+            foreach ($plans as $plan) {
+                foreach ($plan->meals as $meal) {
+                    if ($meal->recipe) {
+                        $items->push([
+                            'id'   => $meal->id,
+                            'item' => $meal->recipe->recipe_name,
+                        ]);
+                    }
+                }
             }
 
-            return [
-                'date'  => $date,
-                'meals' => $finalMeals,
+            $formatted[] = [
+                'id'    => $idCounter++,
+                'date'  => \Carbon\Carbon::parse($date)->format('j/n/Y'), // like 4/5/2025
+                'items' => $items,
             ];
-        })->values();
+        }
 
-        return $this->success($groupedByDate, 'Formatted meal plan for table view', 200);
+        return $this->success($formatted, 'Formatted meal plan for table view', 200);
+    }
+
+    public function destroy($id)
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return $this->error([], "User Not Found", 404);
+        }
+        $data = Meal::where('id', $id)->first();
+
+        if (! $data) {
+            return $this->error([], "Meal Plan Not Found", 404);
+        }
+        $data->delete();  
+        return $this->success([], 'Meal plan deleted successfully', 200);
     }
 
 }
