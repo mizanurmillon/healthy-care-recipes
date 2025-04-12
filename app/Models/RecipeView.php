@@ -10,7 +10,7 @@ class RecipeView extends Model
 
     protected $fillable = [
         'recipe_id',
-        'user_id',
+        // 'user_id',
         'ip_address'
     ];
 }
