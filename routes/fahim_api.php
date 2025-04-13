@@ -20,12 +20,12 @@ Route::controller(RecipeLibraryController::class)->group(function () {
 Route::controller(RecipeController::class)->group(function () {
     Route::get('/recipes','getAllRecipes');
     Route::get('/single-recipe/{id}', 'getSingleRecipe');
-    // Route::get('/trending-recipes', 'getTrendingRecipes');
+    Route::get('/guest/trending-recipes', 'getTrendingRecipes');
 });
 
 Route::group(['middleware' => ['jwt.verify']], function () {
     Route::controller(RecipeController::class)->group(function () {
-        Route::get('/trending-recipes', 'getTrendingRecipes');
+        Route::get('/auth/trending-recipes', 'getTrendingRecipes');
     });
 });
 
