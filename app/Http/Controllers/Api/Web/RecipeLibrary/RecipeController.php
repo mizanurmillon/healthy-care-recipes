@@ -125,10 +125,9 @@ class RecipeController extends Controller
             ->take(10)
             ->get();
 
-        
-        $data = $recipes->map(function ($recipe) {
-            // $user = User::where('id', 2)->first();
-            // $user = Auth::user();
+        $user = Auth::user();
+
+        $data = $recipes->map(function ($recipe) use ($user) {
             return [
                 'id' => $recipe->id,
                 'recipe_name' => $recipe->recipe_name,
@@ -142,11 +141,51 @@ class RecipeController extends Controller
                 'category_name' => $recipe->category->category_name ?? 'N/A',
                 'tag_names' => $recipe->tags ?? 'N/A',
                 'views' => $recipe->views,
-                // 'is_wishlisted' => $user->wishlists()->where('recipe_id', $recipe->id)->exists(),
+                'is_wishlisted' => $user ? $user->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
             ];
         });
 
+
         return $this->success($data, 'Trending recipes fetched successfully!', 200);
     }
+
+    // public function getTrendingRecipes()
+    // {
+    //     $recipes = Recipe::with(['user', 'recipe_library', 'category', 'tags', 'reviews'])
+    //         ->where('status', 'active')
+    //         ->orderByDesc('views')
+    //         ->take(10)
+    //         ->get();
+    
+    //     $user = auth()->user(); 
+    
+    //     $wishlistedIds = [];
+    
+    //     if ($user) {
+    //         // Get the recipe IDs that the user has bookmarked
+    //         $wishlistedIds = $user->wishlists()->pluck('recipe_id')->toArray();
+    //     }
+    
+    //     $data = $recipes->map(function ($recipe) use ($wishlistedIds) {
+    //         return [
+    //             'id' => $recipe->id,
+    //             'recipe_name' => $recipe->recipe_name,
+    //             'recipe_image' => $recipe->recipe_image,
+    //             'age_group' => $recipe->age_group,
+    //             'serving_number' => $recipe->serving_number,
+    //             'preparation_time' => $recipe->preparation_time,
+    //             'cooking_time' => $recipe->cooking_time,
+    //             'recipe_creator' => $recipe->user->name ?? 'N/A',
+    //             'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
+    //             'category_name' => $recipe->category->category_name ?? 'N/A',
+    //             'tag_names' => $recipe->tags ?? [],
+    //             'views' => $recipe->views,
+    //             'is_wishlisted' => in_array($recipe->id, $wishlistedIds),
+    //             'average_rating' => number_format($recipe->reviews->avg('rating'), 1),
+    //         ];
+    //     });
+    
+    //     return $this->success($data, 'Trending recipes fetched successfully!', 200);
+    // }
 }
