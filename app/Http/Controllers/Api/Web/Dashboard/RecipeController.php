@@ -120,7 +120,7 @@ class RecipeController extends Controller
         $query = Recipe::with(
             'user:id,name',
             'category:id,category_name',
-            'recipeLibrary:id,diet_name'
+            'recipe_library:id,diet_name'
         )
         ->select('id', 'user_id', 'recipe_library_id', 'category_id', 'recipe_name', 'recipe_image', 'serving_number', 'preparation_time', 'cooking_time', 'age_group','views')       
         ->withAvg('reviews', 'rating')
