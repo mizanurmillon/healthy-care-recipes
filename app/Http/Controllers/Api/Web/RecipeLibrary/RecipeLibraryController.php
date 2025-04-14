@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\Web\RecipeLibrary;
 
 use App\Http\Controllers\Controller;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request; 
 use App\Models\RecipeLibrary;
 
 class RecipeLibraryController extends Controller
@@ -13,7 +12,10 @@ class RecipeLibraryController extends Controller
 
     public function getAllLibraries()
     {
-        $data = RecipeLibrary::where('status', 'active')->get(['id', 'diet_name', 'image']);
+        $data = RecipeLibrary::where('status', 'active')
+                            ->withCount(['recipes' => function ($query) {
+                                $query->where('status', 'active');
+                            }])->get(['id', 'diet_name', 'image']);
 
         if ($data->isEmpty()) {
             return $this->error([], 'Library not found', 200);
