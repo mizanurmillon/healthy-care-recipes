@@ -28,8 +28,8 @@ Route::group(['middleware' => ['jwt.verify']], function () {
     
         Route::controller(RecipeController::class)->group(function () {
             Route::post('/recipe/store', 'store');
-            Route::get('/recipes', 'getRecipes');
-            Route::get('/recipe/{id}', 'RecipeDetails');
+            Route::get('/my-recipes', 'getRecipes');
+            Route::get('/my-recipe-details/{id}', 'RecipeDetails');
             
         });
 
