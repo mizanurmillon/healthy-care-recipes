@@ -12,6 +12,9 @@ class RecipeCategorySeeder extends Seeder
     {
         Category::insert([
             [
+                'category_name' => 'All Recipes',
+            ],
+            [
                 'category_name' => 'Breakfast',
             ],
             [
