@@ -25,19 +25,6 @@ class RecipeController extends Controller
             return $this->error([], 'Recipe not found', 404);
         }
 
-        // $user_id = Auth::user()->id ?? 1;
-        // $ip_address = request()->ip();
-        // $already_viewed = RecipeView::where('recipe_id', $recipe->id)->where('ip_address', $ip_address)->exists();
-
-        // if (!$already_viewed) {
-        //     $recipe->increment('views');
-        //     RecipeView::create([
-        //         'recipe_id' => $recipe->id,
-        //         // 'user_id' => $user_id,
-        //         'ip_address' => $ip_address
-        //     ]);
-        // }
-
         $recipe->increment('views');
 
         $data = [
@@ -104,9 +91,10 @@ class RecipeController extends Controller
                 'recipe_creator' => $recipe->user->name ?? 'N/A',
                 'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
                 'category_name' => $recipe->category->category_name ?? 'N/A',
-                'tag_names' => $recipe->tags->pluck('tag_name') ?? 'N/A',
+                'tag_names' => $recipe->tags ?? 'N/A',
                 'total_ingredients' => $recipe->ingredients->count(),
-                'views' => $recipe->views
+                'views' => $recipe->views,
+                'average_rating' => number_format($recipe->reviews()->avg('rating'), 1)
             ];
         });
 
@@ -149,43 +137,4 @@ class RecipeController extends Controller
 
         return $this->success($data, 'Trending recipes fetched successfully!', 200);
     }
-
-    // public function getTrendingRecipes()
-    // {
-    //     $recipes = Recipe::with(['user', 'recipe_library', 'category', 'tags', 'reviews'])
-    //         ->where('status', 'active')
-    //         ->orderByDesc('views')
-    //         ->take(10)
-    //         ->get();
-    
-    //     $user = auth()->user(); 
-    
-    //     $wishlistedIds = [];
-    
-    //     if ($user) {
-    //         // Get the recipe IDs that the user has bookmarked
-    //         $wishlistedIds = $user->wishlists()->pluck('recipe_id')->toArray();
-    //     }
-    
-    //     $data = $recipes->map(function ($recipe) use ($wishlistedIds) {
-    //         return [
-    //             'id' => $recipe->id,
-    //             'recipe_name' => $recipe->recipe_name,
-    //             'recipe_image' => $recipe->recipe_image,
-    //             'age_group' => $recipe->age_group,
-    //             'serving_number' => $recipe->serving_number,
-    //             'preparation_time' => $recipe->preparation_time,
-    //             'cooking_time' => $recipe->cooking_time,
-    //             'recipe_creator' => $recipe->user->name ?? 'N/A',
-    //             'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
-    //             'category_name' => $recipe->category->category_name ?? 'N/A',
-    //             'tag_names' => $recipe->tags ?? [],
-    //             'views' => $recipe->views,
-    //             'is_wishlisted' => in_array($recipe->id, $wishlistedIds),
-    //             'average_rating' => number_format($recipe->reviews->avg('rating'), 1),
-    //         ];
-    //     });
-    
-    //     return $this->success($data, 'Trending recipes fetched successfully!', 200);
-    // }
 }
