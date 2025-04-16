@@ -129,6 +129,7 @@ class RecipeController extends Controller
                 'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
                 'category_name' => $recipe->category->category_name ?? 'N/A',
                 'tag_names' => $recipe->tags ?? 'N/A',
+                'total_ingredients' => $recipe->ingredients->count(),
                 'views' => $recipe->views,
                 'is_wishlisted' => $user ? $user->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
