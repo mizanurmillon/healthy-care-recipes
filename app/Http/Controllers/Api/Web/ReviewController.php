@@ -44,9 +44,23 @@ class ReviewController extends Controller
 
     }
 
-    public function getReviews($id)
+    public function getReviewsByPagination($id)
     {
         $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->paginate(5);
+
+        if (!$data) {
+            return $this->error([], "Review Not Found", 404);
+        }
+
+        $data->each(function ($blog) {
+            $blog->created_date = $blog->created_at->format('F d Y');
+        });
+
+        return $this->success($data, "Review Found Successfully", 200);
+    }
+    public function getReviews($id)
+    {
+        $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->get();
 
         if (!$data) {
             return $this->error([], "Review Not Found", 404);

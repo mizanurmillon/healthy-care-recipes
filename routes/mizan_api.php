@@ -51,5 +51,6 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 });
 
 Route::controller(ReviewController::class)->group(function () {
+    Route::get('/reviews-by-pagination/{id}', 'getReviewsByPagination');
     Route::get('/reviews/{id}', 'getReviews');
 });
