@@ -46,7 +46,7 @@ class ReviewController extends Controller
 
     public function getReviewsByPagination($id)
     {
-        $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->paginate(5);
+        $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->paginate(3);
 
         if (!$data) {
             return $this->error([], "Review Not Found", 404);
