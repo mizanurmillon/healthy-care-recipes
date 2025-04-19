@@ -45,6 +45,7 @@ class RecipeController extends Controller
             'instructions' => $recipe->instructions,
             'nutritions' => $recipe->nutrition_info,
             'views' => $recipe->views,
+            'is_wishlisted' => Auth::check() ? Auth::user()->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
             'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
             'resource_link' => $recipe->resource_link,
         ];
@@ -58,6 +59,7 @@ class RecipeController extends Controller
         $libraryId = $request->input('recipe_library_id');
         $tagId = $request->input('tag_id');
         $categoryId = $request->input('category_id');
+
 
         $query = Recipe::with(['user', 'recipe_library', 'category', 'ingredients', 'tags'])
             ->where('status', 'active');
@@ -95,6 +97,7 @@ class RecipeController extends Controller
                 'tag_names' => $recipe->tags ?? 'N/A',
                 'total_ingredients' => $recipe->ingredients->count(),
                 'views' => $recipe->views,
+                'is_wishlisted' => Auth::check() ? Auth::user()->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1)
             ];
         });

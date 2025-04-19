@@ -6,6 +6,7 @@ use App\Models\Wishlist;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Recipe;
 
 class WishlistController extends Controller
 {
@@ -81,9 +82,13 @@ class WishlistController extends Controller
             return $this->error([], "Wishlist Not Found", 404);
         }
 
+        $recipe = Recipe::find($data->first()->recipe_id);
+
         $data =[
             'wishlist_count' => $wishlistCount,
-            'wishlist' => $data
+            'wishlist' => $data,
+            'recipe_creator' => $user->name,
+            'total_ingredients' => $recipe->ingredients->count(),
         ];
 
         return $this->success($data, "Wishlist Found Successfully", 200);
