@@ -74,7 +74,7 @@ class WishlistController extends Controller
         $data = $query->paginate($item);
 
         $data->each(function ($wishlist) {
-            $wishlist->recipe->reviews_avg = $wishlist->recipe->reviews->avg('rating');
+            $wishlist->recipe->reviews_avg = number_format($wishlist->recipe->reviews->avg('rating'),1);
             unset($wishlist->recipe->reviews);
         });
 
