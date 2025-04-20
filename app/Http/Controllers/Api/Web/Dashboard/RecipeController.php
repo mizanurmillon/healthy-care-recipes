@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Api\Web\Dashboard;
 
 use App\Http\Controllers\Controller;
@@ -104,8 +105,68 @@ class RecipeController extends Controller
         $data->load('tags', 'instructions', 'ingredients');
 
         return $this->success($data, 'Recipe created successfully', 200);
-
     }
+
+    
+    // public function getRecipes(Request $request)
+    // {
+    //     $user = auth()->user();
+
+    //     if (! $user) {
+    //         return $this->error(null, 'User not found', 404);
+    //     }
+
+    //     $item = 10;
+
+    //     $query = Recipe::with(
+    //         'user:id,name',
+    //         'category:id,category_name',
+    //         'recipe_library:id,diet_name'
+    //     )
+    //     ->select('id', 'user_id', 'recipe_library_id', 'category_id', 'recipe_name', 'recipe_image', 'serving_number', 'preparation_time', 'cooking_time', 'age_group','views')       
+    //     ->withAvg('reviews', 'rating')
+    //     ->where('user_id', $user->id);
+
+    //     // Check if there's a search term
+    //     if ($request->has('search') && $request->search != '') {
+    //         $query->where('recipe_name', 'like', '%' . $request->search . '%');
+    //     }
+
+    //     // Check if there's a category filter
+    //     if ($request->has('category_id') && $request->category_id != '') {
+    //         $query->where('category_id', $request->category_id);
+    //     }
+
+    //     // Get the total count before pagination
+    //     $total = $query->count();
+
+    //     if ($request->has('item') && $request->item != '') {
+    //         $item = $request->item;
+    //     }
+
+    //     // Paginate after applying the search filter
+    //     $data = $query->paginate($item);
+
+    //     // Format average rating
+    //     $data->getCollection()->transform(function ($recipe) {
+    //         if (isset($recipe->reviews_avg_rating)) {
+    //             $recipe->reviews_avg_rating = round($recipe->reviews_avg_rating, 1); // Round to 1 decimal place
+    //         }
+    //         return $recipe;
+    //     });
+
+    //     if ($data->isEmpty()) {
+    //         return $this->error(null, 'Recipes not found', 404);
+    //     }
+
+    //     $response = [
+    //         'total'   => $total,
+    //         'recipes' => $data,
+    //     ];
+
+    //     return $this->success($response, 'Recipes fetched successfully', 200);
+    // }
+
 
     public function getRecipes(Request $request)
     {
@@ -115,56 +176,61 @@ class RecipeController extends Controller
             return $this->error(null, 'User not found', 404);
         }
 
-        $item = 10;
+        $item = $request->input('item', 10);
 
-        $query = Recipe::with(
+        $query = Recipe::with([
             'user:id,name',
             'category:id,category_name',
-            'recipe_library:id,diet_name'
-        )
-        ->select('id', 'user_id', 'recipe_library_id', 'category_id', 'recipe_name', 'recipe_image', 'serving_number', 'preparation_time', 'cooking_time', 'age_group','views')       
-        ->withAvg('reviews', 'rating')
-        ->where('user_id', $user->id);
+            'recipe_library:id,diet_name',
+            'ingredients:id,recipe_id',
+            'tags:id,tag_name'
+        ])
+            ->where('user_id', $user->id);
 
-        // Check if there's a search term
         if ($request->has('search') && $request->search != '') {
             $query->where('recipe_name', 'like', '%' . $request->search . '%');
         }
 
-        // Check if there's a category filter
         if ($request->has('category_id') && $request->category_id != '') {
             $query->where('category_id', $request->category_id);
         }
 
-        // Get the total count before pagination
         $total = $query->count();
 
-        if ($request->has('item') && $request->item != '') {
-            $item = $request->item;
-        }
+        $recipes = $query->paginate($item);
 
-        // Paginate after applying the search filter
-        $data = $query->paginate($item);
-
-        // Format average rating
-        $data->getCollection()->transform(function ($recipe) {
-            if (isset($recipe->reviews_avg_rating)) {
-                $recipe->reviews_avg_rating = round($recipe->reviews_avg_rating, 1); // Round to 1 decimal place
-            }
-            return $recipe;
+        $recipes->getCollection()->transform(function ($recipe) use ($user) {
+            return [
+                'id' => $recipe->id,
+                'recipe_name' => $recipe->recipe_name,
+                'recipe_image' => $recipe->recipe_image,
+                'age_group' => $recipe->age_group,
+                'serving_number' => $recipe->serving_number,
+                'preparation_time' => $recipe->preparation_time,
+                'cooking_time' => $recipe->cooking_time,
+                'recipe_creator' => $recipe->user->name ?? 'N/A',
+                'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
+                'category_name' => $recipe->category->category_name ?? 'N/A',
+                'tag_names' => $recipe->tags->pluck('tag_name'),
+                'total_ingredients' => $recipe->ingredients->count(),
+                'views' => $recipe->views,
+                'is_wishlisted' => auth()->check() ? auth()->user()->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
+                'average_rating' => number_format($recipe->reviews()->avg('rating'), 1)
+            ];
         });
 
-        if ($data->isEmpty()) {
-            return $this->error(null, 'Recipes not found', 404);
+        if ($recipes->isEmpty()) {
+            return $this->error([], 'Recipes not found', 404);
         }
 
         $response = [
             'total'   => $total,
-            'recipes' => $data,
+            'recipes' => $recipes,
         ];
 
         return $this->success($response, 'Recipes fetched successfully', 200);
     }
+
 
     public function RecipeDetails($id)
     {
@@ -175,13 +241,12 @@ class RecipeController extends Controller
             'ingredients',
             'instructions',
         )
-        ->where('user_id', $user->id)
-        ->where('id', $id)->first();
+            ->where('user_id', $user->id)
+            ->where('id', $id)->first();
 
         if (! $data) {
             return $this->error(null, 'Recipe not found', 404);
         }
         return $this->success($data, 'Recipe fetched successfully', 200);
     }
-
 }

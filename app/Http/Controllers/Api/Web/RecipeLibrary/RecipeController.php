@@ -136,6 +136,7 @@ class RecipeController extends Controller
                 'views' => $recipe->views,
                 'is_wishlisted' => $user ? $user->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
                 'average_rating' => number_format($recipe->reviews()->avg('rating'), 1),
+                'auth_user' => $user
             ];
         });
 
