@@ -6,6 +6,7 @@ use App\Models\Wishlist;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Recipe;
 
 class WishlistController extends Controller
 {
@@ -22,6 +23,11 @@ class WishlistController extends Controller
         $existingWishlist = Wishlist::where('user_id', $user->id)
         ->where('recipe_id', $id)
         ->first();
+
+        // increase views
+        $recipe = Recipe::find($id);
+        $recipe->views = $recipe->views + 1;
+        $recipe->save();
 
         if ($existingWishlist) {
             $existingWishlist->delete();
@@ -73,7 +79,7 @@ class WishlistController extends Controller
         $data = $query->paginate($item);
 
         $data->each(function ($wishlist) {
-            $wishlist->recipe->reviews_avg = $wishlist->recipe->reviews->avg('rating');
+            $wishlist->recipe->reviews_avg = number_format($wishlist->recipe->reviews->avg('rating'),1);
             unset($wishlist->recipe->reviews);
         });
 
@@ -81,9 +87,13 @@ class WishlistController extends Controller
             return $this->error([], "Wishlist Not Found", 404);
         }
 
+        $recipe = Recipe::find($data->first()->recipe_id);
+
         $data =[
             'wishlist_count' => $wishlistCount,
-            'wishlist' => $data
+            'wishlist' => $data,
+            'recipe_creator' => $user->name,
+            'total_ingredients' => $recipe->ingredients->count(),
         ];
 
         return $this->success($data, "Wishlist Found Successfully", 200);
