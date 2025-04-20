@@ -24,6 +24,11 @@ class WishlistController extends Controller
         ->where('recipe_id', $id)
         ->first();
 
+        // increase views
+        $recipe = Recipe::find($id);
+        $recipe->views = $recipe->views + 1;
+        $recipe->save();
+
         if ($existingWishlist) {
             $existingWishlist->delete();
             return $this->success([], "Bookmark Removed Successfully", 200);

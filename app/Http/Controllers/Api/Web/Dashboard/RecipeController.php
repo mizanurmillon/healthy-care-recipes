@@ -107,7 +107,7 @@ class RecipeController extends Controller
         return $this->success($data, 'Recipe created successfully', 200);
     }
 
-    
+
     // public function getRecipes(Request $request)
     // {
     //     $user = auth()->user();
@@ -232,21 +232,69 @@ class RecipeController extends Controller
     }
 
 
+    // public function RecipeDetails($id)
+    // {
+    //     $user = auth()->user();
+
+    //     $data = Recipe::with(
+    //         'tags',
+    //         'ingredients',
+    //         'instructions',
+    //     )
+    //         ->where('user_id', $user->id)
+    //         ->where('id', $id)->first();
+
+    //     if (! $data) {
+    //         return $this->error(null, 'Recipe not found', 404);
+    //     }
+    //     return $this->success($data, 'Recipe fetched successfully', 200);
+    // }
+
     public function RecipeDetails($id)
     {
         $user = auth()->user();
 
-        $data = Recipe::with(
-            'tags',
+        $recipe = Recipe::with([
+            'tags:id,tag_name',
             'ingredients',
             'instructions',
-        )
+            'user:id,name',
+            'recipe_library:id,diet_name',
+            'category:id,category_name'
+        ])
             ->where('user_id', $user->id)
-            ->where('id', $id)->first();
+            ->where('id', $id)
+            ->first();
 
-        if (! $data) {
+        if (! $recipe) {
             return $this->error(null, 'Recipe not found', 404);
         }
+
+        // increase views
+        $recipe->views = $recipe->views + 1;
+        $recipe->save();
+
+
+        $data = [
+            'id' => $recipe->id,
+            'recipe_name' => $recipe->recipe_name,
+            'recipe_image' => $recipe->recipe_image,
+            'age_group' => $recipe->age_group,
+            'serving_number' => $recipe->serving_number,
+            'preparation_time' => $recipe->preparation_time,
+            'cooking_time' => $recipe->cooking_time,
+            'recipe_creator' => $recipe->user->name ?? 'N/A',
+            'library_name' => $recipe->recipe_library->diet_name ?? 'N/A',
+            'category_name' => $recipe->category->category_name ?? 'N/A',
+            'tag_names' => $recipe->tags->pluck('tag_name'),
+            'total_ingredients' => $recipe->ingredients->count(),
+            'ingredients' => $recipe->ingredients,
+            'instructions' => $recipe->instructions,
+            'views' => $recipe->views,
+            'is_wishlisted' => auth()->check() ? auth()->user()->wishlists()->where('recipe_id', $recipe->id)->exists() : false,
+            'average_rating' => number_format($recipe->reviews()->avg('rating'), 1)
+        ];
+
         return $this->success($data, 'Recipe fetched successfully', 200);
     }
 }
