@@ -20,21 +20,21 @@ class RecipeController extends Controller
         $validator = Validator::make($request->all(), [
             'recipe_name'       => 'required|string|max:100',
             'recipe_image'      => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'recipe_video'      => 'nullable|mimes:mp4,mov,avi,wmv|max:20480',
+            'recipe_video'      => 'required|mimes:mp4,mov,avi,wmv|max:20480',
             'category_id'       => 'required|exists:categories,id',
             'recipe_library_id' => 'required|exists:recipe_libraries,id',
-            'tags'              => 'nullable|array',
-            'tags.*'            => 'nullable|string|max:50',
+            'tags'              => 'required|array',
+            'tags.*'            => 'required|string|max:50',
             'age_group'         => 'required',
-            'serving_number'    => 'nullable|integer',
-            'preparation_time'  => 'nullable|integer',
-            'cooking_time'      => 'nullable|integer',
-            'ingredients'       => 'nullable|array',
-            'ingredients.*'     => 'nullable|string|max:255',
-            'instructions'      => 'nullable|array',
-            'instructions.*'    => 'nullable|string|max:500',
-            'nutrition_info'    => 'nullable|string',
-            'resource_link'     => 'nullable|url',
+            'serving_number'    => 'required|integer',
+            'preparation_time'  => 'required|integer',
+            'cooking_time'      => 'required|integer',
+            'ingredients'       => 'required|array',
+            'ingredients.*'     => 'required|string|max:255',
+            'instructions'      => 'required|array',
+            'instructions.*'    => 'required|string|max:500',
+            'nutrition_info'    => 'required|string',
+            'resource_link'     => 'required|url',
         ]);
 
         if ($validator->fails()) {
@@ -253,9 +253,8 @@ class RecipeController extends Controller
     public function RecipeDetails($id)
     {
         $user = auth()->user();
-
         $recipe = Recipe::with([
-            'tags:id,tag_name',
+            'tags:id,recipe_id,tag_name',
             'ingredients',
             'instructions',
             'user:id,name',
@@ -295,6 +294,6 @@ class RecipeController extends Controller
             'average_rating' => number_format($recipe->reviews()->avg('rating'), 1)
         ];
 
-        return $this->success($data, 'Recipe fetched successfully', 200);
+        return $this->success($recipe, 'Recipe fetched successfully', 200);
     }
 }
