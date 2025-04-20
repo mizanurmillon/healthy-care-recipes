@@ -98,17 +98,17 @@ class WishlistController extends Controller
 
     //     return $this->success($data, "Wishlist Found Successfully", 200);
     // }
-
+    
     public function getWishlist(Request $request)
     {
         $user = auth()->user();
-
+    
         if (!$user) {
             return $this->error([], "Unauthorized", 404);
         }
-
+    
         $item = $request->item ?? 10;
-
+    
         $query = Wishlist::with([
             'recipe' => function ($q) {
                 $q->with([
@@ -119,34 +119,28 @@ class WishlistController extends Controller
                     'ingredients',
                     'reviews'
                 ])->select(
-                    'id',
-                    'user_id',
-                    'recipe_library_id',
-                    'category_id',
-                    'recipe_name',
-                    'recipe_image',
-                    'serving_number',
-                    'preparation_time',
-                    'cooking_time',
-                    'age_group',
-                    'views'
+                    'id', 'user_id', 'recipe_library_id', 'category_id',
+                    'recipe_name', 'recipe_image', 'serving_number',
+                    'preparation_time', 'cooking_time', 'age_group', 'views'
                 );
             }
         ])->where('user_id', $user->id);
-
+    
         if ($request->has('category_id') && $request->category_id != '') {
             $query->whereHas('recipe', function ($q) use ($request) {
                 $q->where('category_id', $request->category_id);
             });
         }
-
+    
         $wishlistCount = $query->count();
-
+    
+        // Get paginated raw wishlist
         $wishlistData = $query->paginate($item);
-
-        $wishlistItems = $wishlistData->getCollection()->map(function ($wishlist) use ($user) {
+    
+        // Replace the original data with formatted version
+        $wishlistData->getCollection()->transform(function ($wishlist) {
             $recipe = $wishlist->recipe;
-
+    
             return [
                 'id' => $recipe->id,
                 'recipe_name' => $recipe->recipe_name,
@@ -161,26 +155,20 @@ class WishlistController extends Controller
                 'tag_names' => $recipe->tags->pluck('tag_name'),
                 'total_ingredients' => $recipe->ingredients->count(),
                 'views' => $recipe->views,
-                'is_wishlisted' => true, // it's wishlist, so always true
+                'is_wishlisted' => true,
                 'average_rating' => number_format($recipe->reviews->avg('rating'), 1)
             ];
         });
-
-        if ($wishlistItems->isEmpty()) {
+    
+        if ($wishlistData->isEmpty()) {
             return $this->error([], "Wishlist Not Found", 404);
         }
-
+    
         $response = [
             'wishlist_count' => $wishlistCount,
-            'wishlist' => [
-                'current_page' => $wishlistData->currentPage(),
-                'per_page' => $wishlistData->perPage(),
-                'last_page' => $wishlistData->lastPage(),
-                'total' => $wishlistData->total(),
-                'data' => $wishlistItems
-            ]
+            'wishlist' => $wishlistData
         ];
-
+    
         return $this->success($response, "Wishlist Found Successfully", 200);
     }
 }
