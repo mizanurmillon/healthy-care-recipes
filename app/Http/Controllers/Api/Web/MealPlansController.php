@@ -41,10 +41,14 @@ class MealPlansController extends Controller
             }
         }
 
-        $totalPlansCount = MealPlan::where('user_id', $user->id)->count();
-
-        if (($totalPlansCount + count($request->date)) > 7) {
-            return $this->error([], 'You can add only 7 meals in total', 200);
+        foreach ($request->date as $date) {
+            $countForDate = MealPlan::where('user_id', $user->id)
+                ->where('date', $date)
+                ->count();
+        
+            if ($countForDate >= 7) {
+                return $this->error([], "You can only have 7 meals per date: $date", 200);
+            }
         }
 
         $createdMeals = [];

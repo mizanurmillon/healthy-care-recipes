@@ -34,7 +34,7 @@ class RecipeController extends Controller
             'instructions'      => 'required|array',
             'instructions.*'    => 'required|string|max:500',
             'nutrition_info'    => 'required|string',
-            'resource_link'     => 'required|url',
+            'resource_link'     => 'nullable|url',
         ]);
 
         if ($validator->fails()) {
