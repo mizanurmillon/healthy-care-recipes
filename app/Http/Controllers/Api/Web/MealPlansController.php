@@ -110,6 +110,7 @@ class MealPlansController extends Controller
                         $items->push([
                             'id'   => $meal->id,
                             'meal_plan_id' => $meal->meal_plan_id,
+                            'recipe_id' => $meal->recipe_id,
                             'item' => $meal->recipe->recipe_name,
                         ]);
                     }
@@ -140,6 +141,33 @@ class MealPlansController extends Controller
         }
         $data->delete();  
         return $this->success([], 'Meal plan deleted successfully', 200);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $validated = Validator::make($request->all(), [
+            'recipe_id' => 'required|integer',
+        ]);
+
+        if ($validated->fails()) {
+            return $this->error($validated->errors(), $validated->errors()->first(), 422);
+        }
+
+        $user = auth()->user();
+
+        if (! $user) {
+            return $this->error([], "User Not Found", 404);
+        }
+        $data = Meal::where('id', $id)->first();
+
+        if (! $data) {
+            return $this->error([], "Meal Not Found", 404);
+        }
+        
+        $data->recipe_id = $request->recipe_id;
+        $data->save();
+
+        return $this->success($data, 'Meal updated successfully', 200);
     }
 
 }

@@ -45,6 +45,7 @@ Route::group(['middleware' => ['jwt.verify']], function () {
             Route::post('/meal-plans/{id}', 'store');
             Route::get('/get-meal-plans', 'getPlans');
             Route::delete('/meal/{id}', 'destroy');
+            Route::post('/meal-update/{id}', 'update');
         });
     });
     
