@@ -44,7 +44,7 @@ class ReviewController extends Controller
 
     }
 
-    public function getReviews($id)
+    public function getReviewsByPagination($id)
     {
         $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->paginate(3);
 
@@ -58,7 +58,7 @@ class ReviewController extends Controller
 
         return $this->success($data, "Review Found Successfully", 200);
     }
-    public function getReviewsByArray($id)
+    public function getReviews($id)
     {
         $data = Review::with('user:id,name,avatar')->where('recipe_id', $id)->get();
 
