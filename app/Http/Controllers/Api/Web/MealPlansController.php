@@ -81,7 +81,7 @@ class MealPlansController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        $mealPlans = MealPlan::with('meals.recipe:id,recipe_name', 'category:id,category_name')
+        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id','meals.recipe:id,recipe_name', 'category:id,category_name')
             ->where('user_id', $user->id);
 
         if ($request->category_id) {
@@ -109,6 +109,7 @@ class MealPlansController extends Controller
                     if ($meal->recipe) {
                         $items->push([
                             'id'   => $meal->id,
+                            'meal_plan_id' => $meal->meal_plan_id,
                             'item' => $meal->recipe->recipe_name,
                         ]);
                     }
@@ -132,7 +133,7 @@ class MealPlansController extends Controller
         if (! $user) {
             return $this->error([], "User Not Found", 404);
         }
-        $data = Meal::where('id', $id)->first();
+        $data = MealPlan::where('id', $id)->first();
 
         if (! $data) {
             return $this->error([], "Meal Plan Not Found", 404);
