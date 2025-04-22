@@ -81,7 +81,7 @@ class MealPlansController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id','meals.recipe:id,recipe_name', 'category:id,category_name')
+        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id,name','meals.recipe:id,recipe_name', 'category:id,category_name')
             ->where('user_id', $user->id);
 
         if ($request->category_id) {
@@ -111,6 +111,7 @@ class MealPlansController extends Controller
                             'id'   => $meal->id,
                             'meal_plan_id' => $meal->meal_plan_id,
                             'recipe_id' => $meal->recipe_id,
+                            'name' => $meal->name,
                             'item' => $meal->recipe->recipe_name,
                         ]);
                     }
@@ -146,7 +147,7 @@ class MealPlansController extends Controller
     public function update(Request $request, $id)
     {
         $validated = Validator::make($request->all(), [
-            'recipe_id' => 'required|integer',
+            'name' => 'required|string|max:255',
         ]);
 
         if ($validated->fails()) {
@@ -164,7 +165,7 @@ class MealPlansController extends Controller
             return $this->error([], "Meal Not Found", 404);
         }
         
-        $data->recipe_id = $request->recipe_id;
+        $data->name = $request->name;
         $data->save();
 
         return $this->success($data, 'Meal updated successfully', 200);
