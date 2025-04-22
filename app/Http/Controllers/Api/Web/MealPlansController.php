@@ -41,10 +41,14 @@ class MealPlansController extends Controller
             }
         }
 
-        $totalPlansCount = MealPlan::where('user_id', $user->id)->count();
-
-        if (($totalPlansCount + count($request->date)) > 7) {
-            return $this->error([], 'You can add only 7 meals in total', 200);
+        foreach ($request->date as $date) {
+            $countForDate = MealPlan::where('user_id', $user->id)
+                ->where('date', $date)
+                ->count();
+        
+            if ($countForDate >= 7) {
+                return $this->error([], "You can only have 7 meals per date: $date", 200);
+            }
         }
 
         $createdMeals = [];
@@ -77,7 +81,7 @@ class MealPlansController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        $mealPlans = MealPlan::with('meals.recipe:id,recipe_name', 'category:id,category_name')
+        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id','meals.recipe:id,recipe_name', 'category:id,category_name')
             ->where('user_id', $user->id);
 
         if ($request->category_id) {
@@ -105,6 +109,8 @@ class MealPlansController extends Controller
                     if ($meal->recipe) {
                         $items->push([
                             'id'   => $meal->id,
+                            'meal_plan_id' => $meal->meal_plan_id,
+                            'recipe_id' => $meal->recipe_id,
                             'item' => $meal->recipe->recipe_name,
                         ]);
                     }
@@ -128,13 +134,40 @@ class MealPlansController extends Controller
         if (! $user) {
             return $this->error([], "User Not Found", 404);
         }
-        $data = Meal::where('id', $id)->first();
+        $data = MealPlan::where('id', $id)->first();
 
         if (! $data) {
             return $this->error([], "Meal Plan Not Found", 404);
         }
         $data->delete();  
         return $this->success([], 'Meal plan deleted successfully', 200);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $validated = Validator::make($request->all(), [
+            'recipe_id' => 'required|integer',
+        ]);
+
+        if ($validated->fails()) {
+            return $this->error($validated->errors(), $validated->errors()->first(), 422);
+        }
+
+        $user = auth()->user();
+
+        if (! $user) {
+            return $this->error([], "User Not Found", 404);
+        }
+        $data = Meal::where('id', $id)->first();
+
+        if (! $data) {
+            return $this->error([], "Meal Not Found", 404);
+        }
+        
+        $data->recipe_id = $request->recipe_id;
+        $data->save();
+
+        return $this->success($data, 'Meal updated successfully', 200);
     }
 
 }

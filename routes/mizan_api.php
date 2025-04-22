@@ -45,12 +45,13 @@ Route::group(['middleware' => ['jwt.verify']], function () {
             Route::post('/meal-plans/{id}', 'store');
             Route::get('/get-meal-plans', 'getPlans');
             Route::delete('/meal/{id}', 'destroy');
+            Route::post('/meal-update/{id}', 'update');
         });
     });
     
 });
 
 Route::controller(ReviewController::class)->group(function () {
-    Route::get('/reviews-with-pagination/{id}', 'getReviews');
-    Route::get('/reviews/{id}', 'getReviewsByArray');
+    Route::get('/reviews-by-pagination/{id}', 'getReviewsByPagination');
+    Route::get('/reviews/{id}', 'getReviews');
 });
