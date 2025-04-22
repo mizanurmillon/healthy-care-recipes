@@ -59,6 +59,7 @@ class RecipeController extends Controller
         $libraryId = $request->input('recipe_library_id');
         $tagId = $request->input('tag_id');
         $categoryId = $request->input('category_id');
+        $search = $request->input('search');
 
 
         $query = Recipe::with(['user', 'recipe_library', 'category', 'ingredients', 'tags'])
@@ -80,6 +81,10 @@ class RecipeController extends Controller
 
         if ($categoryId) {
             $query->where('category_id', $categoryId);
+        }
+
+        if ($search) {
+            $query->where('recipe_name', 'like', '%' . $search . '%');
         }
 
         $recipes = $query->get()->map(function ($recipe) {
