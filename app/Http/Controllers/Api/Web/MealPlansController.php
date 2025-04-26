@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers\Api\Web;
 
+use App\Http\Controllers\Controller;
 use App\Models\Meal;
 use App\Models\MealPlan;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 
 class MealPlansController extends Controller
@@ -40,17 +40,15 @@ class MealPlansController extends Controller
                 return $this->error([], 'Meal plan already exists for this recipe on selected date(s)', 200);
             }
         }
+        $mealCount = MealPlan::where('user_id', $user->id)
+            ->where('category_id', $request->category_id)
+            ->withCount('meals')
+            ->get()
+            ->sum('meals_count');
 
-        foreach ($request->date as $date) {
-            $countForDate = MealPlan::where('user_id', $user->id)
-                ->where('date', $date)
-                ->count();
-        
-            if ($countForDate >= 7) {
-                return $this->error([], "You can only have 7 meals per date: $date", 200);
-            }
+        if ($mealCount + count($request->date) >= 7) {
+            return $this->error([], 'You can add maximum 7 recipes under this category', 200);
         }
-
         $createdMeals = [];
 
         foreach ($request->date as $date) {
@@ -81,7 +79,7 @@ class MealPlansController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id,name','meals.recipe:id,recipe_name', 'category:id,category_name')
+        $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id,name', 'meals.recipe:id,recipe_name', 'category:id,category_name')
             ->where('user_id', $user->id);
 
         if ($request->category_id) {
@@ -108,11 +106,11 @@ class MealPlansController extends Controller
                 foreach ($plan->meals as $meal) {
                     if ($meal->recipe) {
                         $items->push([
-                            'id'   => $meal->id,
+                            'id'           => $meal->id,
                             'meal_plan_id' => $meal->meal_plan_id,
-                            'recipe_id' => $meal->recipe_id,
-                            'name' => $meal->name,
-                            'item' => $meal->recipe->recipe_name,
+                            'recipe_id'    => $meal->recipe_id,
+                            'name'         => $meal->name,
+                            'item'         => $meal->recipe->recipe_name,
                         ]);
                     }
                 }
@@ -140,7 +138,7 @@ class MealPlansController extends Controller
         if (! $data) {
             return $this->error([], "Meal Plan Not Found", 404);
         }
-        $data->delete();  
+        $data->delete();
         return $this->success([], 'Meal plan deleted successfully', 200);
     }
 
@@ -164,7 +162,7 @@ class MealPlansController extends Controller
         if (! $data) {
             return $this->error([], "Meal Not Found", 404);
         }
-        
+
         $data->name = $request->name;
         $data->save();
 
