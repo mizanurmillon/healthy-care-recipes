@@ -37,7 +37,7 @@
             <div class="col-lg-12">
                 <div class="p-5 card">
                     <div class="card-style mb-30">
-                        <div class="mb-3 d-flex justify-content-end">
+                        <div class="mb-3 d-flex">
                             <a href="{{ route('admin.blogs.create') }}" class="btn btn-primary">Add New
                                 Blog</a>
                         </div>

@@ -46,14 +46,14 @@
                 </div>
                 <div class="card mt-4">
                     <div class="card-body">
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex">
                             <a href="{{ route('recipe.library.category.create') }}" class="btn btn-primary">Add New</a>
                         </div>
                         <div class="table-responsive mt-4 p-4">
                             <table class="table table-hover" id="data-table">
                                 <thead>
                                     <tr>
-                                        <th>SI</th>
+                                        <th>#</th>
                                         <th>Category Name</th>
                                         <th>Status</th>
                                         <th>Action</th>
@@ -74,17 +74,72 @@
 @push('script')
     <script>
         $(document).ready(function() {
-            $('#data-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('recipe.library.category.index') }}',
-                columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex' },
-                    { data: 'category_name', name: 'category_name' },
-                    { data: 'status', name: 'status', orderable: false, searchable: false },
-                    { data: 'action', name: 'action', orderable: false, searchable: false },
-                ],
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                }
             });
+            if (!$.fn.DataTable.isDataTable('#data-table')) {
+                let dTable = $('#data-table').DataTable({
+                    order: [],
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    processing: true,
+                    responsive: true,
+                    serverSide: true,
+
+                    language: {
+                        processing: `<div class="text-center">
+                            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                            </div>`
+                    },
+
+                    scroller: {
+                        loadingIndicator: false
+                    },
+                    pagingType: "full_numbers",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    ajax: {
+                        url: "{{ route('recipe.library.category.index') }}",
+                        type: "get",
+                    },
+
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'category_name',
+                            name: 'category_name',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'status',
+                            name: 'status',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+
+                dTable.buttons().container().appendTo('#file_exports');
+                new DataTable('#example', {
+                    responsive: true
+                });
+            }
         });
 
         // Status Change Confirm Alert

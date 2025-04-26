@@ -53,11 +53,11 @@
                             <table class="table table-hover" id="data-table">
                                 <thead>
                                     <tr>
-                                        <th>SI</th>
+                                        <th>#</th>
                                         <th>Name</th>
                                         <th>Designation</th>
                                         <th>Image</th>
-                                        <th>Review</th>
+                                        <th>Message</th>
                                         <th>Status</th>
                                         <th>Action</th>
                                     </tr>
@@ -77,20 +77,90 @@
 @push('script')
     <script>
         $(document).ready(function() {
-            $('#data-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('cms.testimonial') }}',
-                columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false },
-                    { data: 'title', name: 'title' },
-                    { data: 'sub_title', name: 'sub_title', orderable: false },
-                    { data: 'image', name: 'image', orderable: false  },
-                    { data: 'description', name: 'description', orderable: false  },
-                    { data: 'status', name: 'status', orderable: false, searchable: false },
-                    { data: 'action', name: 'action', orderable: false, searchable: false },
-                ],
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                }
             });
+            if (!$.fn.DataTable.isDataTable('#data-table')) {
+                let dTable = $('#data-table').DataTable({
+                    order: [],
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    processing: true,
+                    responsive: true,
+                    serverSide: true,
+
+                    language: {
+                        processing: `<div class="text-center">
+                            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                            </div>`
+                    },
+
+                    scroller: {
+                        loadingIndicator: false
+                    },
+                    pagingType: "full_numbers",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    ajax: {
+                        url: "{{ route('cms.testimonial') }}",
+                        type: "get",
+                    },
+
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'title',
+                            name: 'title',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'sub_title',
+                            name: 'sub_title',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'image',
+                            name: 'image',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'description',
+                            name: 'description',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'status',
+                            name: 'status',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+
+                dTable.buttons().container().appendTo('#file_exports');
+                new DataTable('#example', {
+                    responsive: true
+                });
+            }
         });
 
         // Status Change Confirm Alert
