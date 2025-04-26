@@ -15,8 +15,7 @@ class MealPlansController extends Controller
     public function store(Request $request, $id)
     {
         $validated = Validator::make($request->all(), [
-            'date'        => 'required|array',
-            'date.*'      => 'required|date',
+            'day'         => 'required|string',
             'category_id' => 'required|exists:categories,id',
         ]);
 
@@ -32,7 +31,7 @@ class MealPlansController extends Controller
 
         $existingPlans = MealPlan::where('user_id', $user->id)
             ->where('category_id', $request->category_id)
-            ->whereIn('date', $request->date)
+            ->where('day', $request->day)
             ->get();
 
         foreach ($existingPlans as $plan) {
@@ -40,35 +39,20 @@ class MealPlansController extends Controller
                 return $this->error([], 'Meal plan already exists for this recipe on selected date(s)', 200);
             }
         }
-        $mealCount = MealPlan::where('user_id', $user->id)
-            ->where('category_id', $request->category_id)
-            ->withCount('meals')
-            ->get()
-            ->sum('meals_count');
 
-        if ($mealCount + count($request->date) >= 7) {
-            return $this->error([], 'You can add maximum 7 recipes under this category', 200);
-        }
-        $createdMeals = [];
+        $mealPlan = MealPlan::create([
+            'user_id'     => $user->id,
+            'category_id' => $request->category_id,
+            'day'         => $request->day,
+        ]);
 
-        foreach ($request->date as $date) {
-            $mealPlan = MealPlan::create([
-                'user_id'     => $user->id,
-                'category_id' => $request->category_id,
-                'date'        => $date,
-            ]);
+        $meal = $mealPlan->meals()->create([
+            'recipe_id' => $id,
+        ]);
 
-            $meal = $mealPlan->meals()->create([
-                'recipe_id' => $id,
-            ]);
+        $mealPlan->load('meals');
 
-            $mealPlan->load('meals');
-
-            $createdMeals[] = $mealPlan;
-
-        }
-
-        return $this->success($createdMeals, 'Meal plan created successfully', 200);
+        return $this->success($mealPlan, 'Meal plan created successfully', 200);
     }
 
     public function getPlans(Request $request)
@@ -80,50 +64,14 @@ class MealPlansController extends Controller
         }
 
         $mealPlans = MealPlan::with('meals:id,meal_plan_id,recipe_id,name', 'meals.recipe:id,recipe_name', 'category:id,category_name')
-            ->where('user_id', $user->id);
+            ->where('user_id', $user->id)
+            ->get();
 
-        if ($request->category_id) {
-            $mealPlans = $mealPlans->where('category_id', $request->category_id);
-        }
+        $groupedPlans = $mealPlans->groupBy('day');
 
-        if ($request->filled('month')) {
-            $mealPlans = $mealPlans->whereMonth('date', intval($request->month));
-        }
+       
 
-        $mealPlans = $mealPlans->get();
-
-        // Group by date
-        $groupedByDate = $mealPlans->groupBy('date');
-
-        // Format for tableData style
-        $formatted = [];
-        $idCounter = 1;
-
-        foreach ($groupedByDate as $date => $plans) {
-            $items = collect();
-
-            foreach ($plans as $plan) {
-                foreach ($plan->meals as $meal) {
-                    if ($meal->recipe) {
-                        $items->push([
-                            'id'           => $meal->id,
-                            'meal_plan_id' => $meal->meal_plan_id,
-                            'recipe_id'    => $meal->recipe_id,
-                            'name'         => $meal->name,
-                            'item'         => $meal->recipe->recipe_name,
-                        ]);
-                    }
-                }
-            }
-
-            $formatted[] = [
-                'id'    => $idCounter++,
-                'date'  => \Carbon\Carbon::parse($date)->format('j/n/Y'), // like 4/5/2025
-                'items' => $items,
-            ];
-        }
-
-        return $this->success($formatted, 'Formatted meal plan for table view', 200);
+        return $this->success($groupedPlans, 'Grouped meal plan by day and category', 200);
     }
 
     public function destroy($id)
