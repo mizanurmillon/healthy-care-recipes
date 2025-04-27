@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('meal_plan_id')->constrained('meal_plans')->onDelete('cascade');
             $table->foreignId('recipe_id')->constrained('recipes')->onDelete('cascade');
+            $table->string('name')->nullable();
             $table->timestamps();
         });
     }

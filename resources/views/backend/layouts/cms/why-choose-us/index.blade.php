@@ -46,14 +46,14 @@
                 </div>
                 <div class="card mt-4">
                     <div class="card-body">
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex">
                             <a href="{{ route('cms.home.why-choose-us.create') }}" class="btn btn-primary">Add New</a>
                         </div>
                         <div class="table-responsive mt-4 p-4">
                             <table class="table table-hover" id="data-table">
                                 <thead>
                                     <tr>
-                                        <th>SI</th>
+                                        <th>#</th>
                                         <th>Title</th>
                                         <th>Description</th>
                                         <th>Status</th>
@@ -74,19 +74,80 @@
 
 @push('script')
     <script>
+
         $(document).ready(function() {
-            $('#data-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('cms.whyChooseUs') }}',
-                columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex' },
-                    { data: 'title', name: 'title' },
-                    { data: 'description', name: 'description' },
-                    { data: 'status', name: 'status' },
-                    { data: 'action', name: 'action', orderable: false, searchable: false },
-                ],
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                }
             });
+            if (!$.fn.DataTable.isDataTable('#data-table')) {
+                let dTable = $('#data-table').DataTable({
+                    order: [],
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    processing: true,
+                    responsive: true,
+                    serverSide: true,
+
+                    language: {
+                        processing: `<div class="text-center">
+                            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                            </div>`
+                    },
+
+                    scroller: {
+                        loadingIndicator: false
+                    },
+                    pagingType: "full_numbers",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    ajax: {
+                        url: "{{ route('cms.whyChooseUs') }}",
+                        type: "get",
+                    },
+
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'title',
+                            name: 'title',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'description',
+                            name: 'description',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'status',
+                            name: 'status',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+
+                dTable.buttons().container().appendTo('#file_exports');
+                new DataTable('#example', {
+                    responsive: true
+                });
+            }
         });
 
         // Status Change Confirm Alert
