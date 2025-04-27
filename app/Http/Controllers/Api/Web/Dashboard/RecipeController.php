@@ -20,7 +20,7 @@ class RecipeController extends Controller
         $validator = Validator::make($request->all(), [
             'recipe_name'       => 'required|string|max:100',
             'recipe_image'      => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'recipe_video'      => 'required|mimes:mp4,mov,avi,wmv|max:20480',
+            'recipe_video'      => 'nullable|mimes:mp4,mov,avi,wmv|max:20480',
             'category_id'       => 'required|exists:categories,id',
             'recipe_library_id' => 'required|exists:recipe_libraries,id',
             'tags'              => 'required|array',
