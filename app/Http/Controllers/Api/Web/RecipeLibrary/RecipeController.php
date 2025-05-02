@@ -6,10 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
-use App\Models\Category;
-use App\Models\RecipeView;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 
 class RecipeController extends Controller
 {
@@ -25,7 +23,15 @@ class RecipeController extends Controller
             return $this->error([], 'Recipe not found', 404);
         }
 
-        $recipe->increment('views');
+        $ip = request()->ip();
+        $cacheKey = "recipe_viewed_{$id}_{$ip}";
+    
+        
+        if (!Cache::has($cacheKey)) {
+            $recipe->increment('views');
+           
+            Cache::put($cacheKey, true, 7200);
+        }
 
         $data = [
             'id' => $recipe->id,
