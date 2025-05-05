@@ -22,7 +22,7 @@ class SystemSettingSeeder extends Seeder
                 'copyright_text' => 'Copyright © 2017 - 2024 DESIGN AND DEVELOPED BY ❤️',
                 'logo'           => 'backend/images/Screenshot_2-removebg-preview.png',
                 'favicon'        => 'backend/images/Screenshot_2-removebg-preview.png',
-                'description'    => 'The Description',
+                'description'    => null,
                 'created_at'     => Carbon::now(),
             ],
         ]);
