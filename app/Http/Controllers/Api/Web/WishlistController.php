@@ -126,7 +126,7 @@ class WishlistController extends Controller
             }
         ])->where('user_id', $user->id);
     
-        if ($request->has('category_id') && $request->category_id != '') {
+        if ($request->query('category_id')) {
             $query->whereHas('recipe', function ($q) use ($request) {
                 $q->where('category_id', $request->category_id);
             });

@@ -61,11 +61,11 @@ class RecipeController extends Controller
 
     public function getAllRecipes(Request $request)
     {
-        $ageGroup = $request->input('age_group');
-        $libraryId = $request->input('recipe_library_id');
-        $tagId = $request->input('tag_id');
-        $categoryId = $request->input('category_id');
-        $search = $request->input('search');
+        $ageGroup = $request->query('age_group');
+        $libraryId = $request->query('recipe_library_id');
+        $tagId = $request->query('tag_id');
+        $categoryId = $request->query('category_id');
+        $search = $request->query('search');
 
 
         $query = Recipe::with(['user', 'recipe_library', 'category', 'ingredients', 'tags'])

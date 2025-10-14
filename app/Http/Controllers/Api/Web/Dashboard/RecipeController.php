@@ -187,11 +187,11 @@ class RecipeController extends Controller
         ])
             ->where('user_id', $user->id);
 
-        if ($request->has('search') && $request->search != '') {
+        if ($request->query('search')) {
             $query->where('recipe_name', 'like', '%' . $request->search . '%');
         }
 
-        if ($request->has('category_id') && $request->category_id != '') {
+        if ($request->query('category_id')) {
             $query->where('category_id', $request->category_id);
         }
 
