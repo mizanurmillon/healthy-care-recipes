@@ -23,6 +23,7 @@ Route::group(['middleware' => ['guest']], function () {
         Route::get('/single-recipe/{id}', 'getSingleRecipe');
         Route::get('/auth/trending-recipes', 'getTrendingRecipes');
         Route::get('/auth/recipes','getAllRecipes');
+        
     });
 });
 
