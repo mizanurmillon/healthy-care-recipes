@@ -17,14 +17,10 @@ Route::controller(RecipeLibraryController::class)->group(function () {
     Route::get('/recipe-libraries', 'getAllLibraries');
 });
 
-Route::controller(RecipeController::class)->group(function () {
-    Route::get('/guest/recipes','getAllRecipes');
-    Route::get('/single-recipe/{id}', 'getSingleRecipe');
-    Route::get('/guest/trending-recipes', 'getTrendingRecipes');
-});
 
-Route::group(['middleware' => ['jwt.verify']], function () {
+Route::group(['middleware' => ['guest']], function () {
     Route::controller(RecipeController::class)->group(function () {
+        Route::get('/single-recipe/{id}', 'getSingleRecipe');
         Route::get('/auth/trending-recipes', 'getTrendingRecipes');
         Route::get('/auth/recipes','getAllRecipes');
     });

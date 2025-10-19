@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\JWTMiddleware;
 use Illuminate\Foundation\Application;
 use App\Http\Middleware\UserMiddleware;
+use App\Http\Middleware\GuestMiddleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
@@ -50,7 +51,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'jwt.verify' => JWTMiddleware::class,
             'admin' => Admin::class,
-            'user' => UserMiddleware::class
+            'user' => UserMiddleware::class,
+            'guest' => GuestMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
